@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lutik Test" />
+    <meta name="theme-color" content="#12100e" />
+    <meta
+      name="description"
+      content="Lutik — iOS-first retro 2D tile-based MMORPG featuring Knights, Wizards, Bowmen, rarity loot drops, +10 gear upgrading, and instanced Party Quests."
+    />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Lutik — Combat Feel Test Sandbox</title>
+    <script type="module" crossorigin src="./assets/index-Bs06r3Zd.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/shared-BuoSkhSA.js">
+    <link rel="modulepreload" crossorigin href="./assets/sprites-CqzRZOTa.js">
+    <link rel="modulepreload" crossorigin href="./assets/modals-BTaZ3cmK.js">
+    <link rel="modulepreload" crossorigin href="./assets/audio-NvsUODn1.js">
+    <link rel="modulepreload" crossorigin href="./assets/renderer-A6uCPfNI.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-cH_UKM8y.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Account Login & 5-Slot Character Select Screen -->
+      <main id="auth-screen" class="auth-screen">
+        <div class="auth-card auth-card-wide">
+          <button
+            type="button"
+            id="lobby-music-btn"
+            class="lobby-music-btn active"
+            title="Toggle Title &amp; Character Select Music"
+          >
+            <span class="lobby-music-note" aria-hidden="true">♪</span>
+            <span id="lobby-music-label">Dawn Over Valenhold</span>
+          </button>
+          <header class="auth-header">
+            <img src="./icon.svg" alt="Lutik Crest" class="auth-crest" />
+            <h1>LUTIK</h1>
+            <p id="auth-subtitle" class="auth-subtitle">Retro 2D Action MMORPG • Sign In to Enter Valenhold</p>
+          </header>
+
+          <!-- VIEW 1: Account Sign In / Create Account (No Guest Accounts) -->
+          <section id="view-login" class="lobby-view">
+            <div class="auth-tab-row" role="tablist" aria-label="Authentication Mode">
+              <button type="button" id="tab-signin" class="auth-tab active" role="tab" aria-selected="true">
+                Sign In
+              </button>
+              <button type="button" id="tab-register" class="auth-tab" role="tab" aria-selected="false">
+                Create Account
+              </button>
+            </div>
+
+            <form id="login-form" class="auth-form">
+              <div id="display-name-group" class="field-group" hidden>
+                <label class="field-label" for="account-display-name">Account Display Name (Optional)</label>
+                <input
+                  id="account-display-name"
+                  type="text"
+                  maxlength="32"
+                  autocomplete="nickname"
+                  placeholder="How your account appears in lobby"
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="account-email">Email</label>
+                <input
+                  id="account-email"
+                  type="email"
+                  maxlength="120"
+                  autocomplete="email"
+                  placeholder="hero@example.com"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="account-password">Password</label>
+                <input
+                  id="account-password"
+                  type="password"
+                  minlength="8"
+                  maxlength="128"
+                  autocomplete="current-password"
+                  placeholder="At least 8 characters"
+                  required
+                />
+              </div>
+
+              <button id="auth-submit-btn" type="submit" class="btn-primary btn-enter">
+                Sign In
+              </button>
+            </form>
+
+            <!-- Google Single Sign-In -->
+            <div id="google-auth-section" class="google-auth-section">
+              <div class="auth-divider"><span>or continue with</span></div>
+              <div id="google-signin-slot" class="google-signin-slot"></div>
+              <p id="google-signin-hint" class="google-signin-hint" hidden>
+                Google Sign-In activates automatically once <code>GOOGLE_CLIENT_ID</code> is set on the server.
+              </p>
+            </div>
+
+            <details id="server-options" class="server-options">
+              <summary>Online Server URL (AWS / Custom)</summary>
+              <div class="server-url-row">
+                <input
+                  id="server-url"
+                  type="text"
+                  placeholder="https://play.lutik.app (or leave blank for current host)"
+                />
+                <button type="button" id="btn-test-server" class="btn-secondary">Check</button>
+              </div>
+              <p id="server-status-line" class="server-status-line"></p>
+            </details>
+
+            <p id="auth-error" class="auth-error" hidden></p>
+            <p id="auth-notice" class="auth-notice" hidden></p>
+          </section>
+
+          <!-- VIEW 2: 5-Slot Character Select -->
+          <section id="view-characters" class="lobby-view" hidden>
+            <div class="account-bar">
+              <div class="account-bar-info">
+                <strong id="lobby-account-email">hero@example.com</strong>
+                <div class="account-bar-badges">
+                  <span id="lobby-realm-badge" class="stat-tag">Online MMO</span>
+                  <span id="lobby-provider-badge" class="stat-tag">Email</span>
+                  <span id="lobby-slot-count" class="stat-tag">0 / 5 Slots</span>
+                </div>
+              </div>
+              <div class="account-bar-actions">
+                <button type="button" id="btn-account-settings" class="btn-secondary" title="Account Settings & Reset">
+                  <img class="px-icon px-icon-sm" data-px-icon="gear" alt="" draggable="false" /> Settings
+                </button>
+                <button type="button" id="btn-sign-out" class="btn-secondary">Sign Out</button>
+              </div>
+            </div>
+
+            <div id="character-slots-grid" class="character-slots-grid" aria-label="5 Character Slots"></div>
+
+            <p id="roster-error" class="auth-error" hidden></p>
+            <p id="roster-notice" class="auth-notice" hidden></p>
+          </section>
+
+          <!-- VIEW 3: Create New Hero in Selected Slot -->
+          <section id="view-create-character" class="lobby-view" hidden>
+            <div class="create-header-row">
+              <button type="button" id="btn-back-to-roster" class="btn-secondary">← Back to Roster</button>
+              <span id="create-slot-label" class="field-label">New Character • Slot 1</span>
+            </div>
+
+            <form id="create-char-form" class="auth-form">
+              <div class="field-group">
+                <label class="field-label" for="hero-name">Character Name</label>
+                <input
+                  id="hero-name"
+                  type="text"
+                  minlength="2"
+                  maxlength="18"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Unique hero name (2–18 chars)..."
+                  required
+                />
+              </div>
+
+              <div class="class-picker-label">Choose Your Class</div>
+              <div id="class-grid" class="class-grid" role="radiogroup" aria-label="Character Class"></div>
+
+              <label class="tutorial-skip-toggle" for="create-skip-tutorial">
+                <input id="create-skip-tutorial" type="checkbox" />
+                <span>Skip Tutorial Island <em>(start directly in Valenhold Haven)</em></span>
+              </label>
+
+              <button id="create-char-submit" type="submit" class="btn-primary btn-enter">
+                Create Character &amp; Sail to Starfall Isle
+              </button>
+              <p id="create-char-error" class="auth-error" hidden></p>
+            </form>
+          </section>
+
+          <footer class="auth-footer">
+            <span>5 Character Slots per Account • Action Combat &amp; Dodging • Forge to +10 • Party Quests</span>
+          </footer>
+        </div>
+
+        <!-- Account Settings & Testing Reset Modal (during Character Selection) -->
+        <section id="account-settings-backdrop" class="modal-backdrop" hidden>
+          <div class="modal-sheet settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+            <header class="modal-header">
+              <h2 id="settings-modal-title">Account Settings</h2>
+              <button id="settings-modal-close" class="modal-close" type="button" aria-label="Close">Close ✕</button>
+            </header>
+            <div class="modal-body">
+              <div class="settings-summary-card">
+                <div class="settings-row">
+                  <span>Account</span>
+                  <strong id="settings-email">—</strong>
+                </div>
+                <div class="settings-row">
+                  <span>Sign-In Method</span>
+                  <strong id="settings-providers">—</strong>
+                </div>
+                <div class="settings-row">
+                  <span>Realm Mode</span>
+                  <strong id="settings-realm-mode">—</strong>
+                </div>
+                <div class="settings-row">
+                  <span>Characters Used</span>
+                  <strong id="settings-slots-used">0 / 5</strong>
+                </div>
+              </div>
+
+              <div class="settings-summary-card">
+                <div class="settings-toggle-row">
+                  <div class="settings-toggle-info">
+                    <strong>Minimap Overlay</strong>
+                    <span class="settings-toggle-desc">Show the top-right radar minimap during gameplay.</span>
+                  </div>
+                  <label class="settings-switch" aria-label="Toggle Minimap Overlay">
+                    <input id="lobby-toggle-minimap" type="checkbox" checked />
+                    <span class="settings-switch-slider"></span>
+                  </label>
+                </div>
+                <div id="lobby-minimap-size-row" class="settings-range-row">
+                  <div class="settings-range-head">
+                    <div class="settings-toggle-info">
+                      <strong>Minimap Size</strong>
+                      <span class="settings-toggle-desc">Scale the minimap from compact (60%) to extra large (180%).</span>
+                    </div>
+                    <span id="lobby-minimap-size-value" class="settings-range-value">100%</span>
+                  </div>
+                  <input
+                    id="lobby-minimap-size-slider"
+                    class="settings-range-slider"
+                    type="range"
+                    min="60"
+                    max="180"
+                    step="5"
+                    value="100"
+                    aria-label="Minimap Size Percentage"
+                  />
+                  <div class="settings-size-presets" role="group" aria-label="Minimap Size Presets">
+                    <button type="button" class="settings-preset-btn" data-lobby-minimap-scale="0.75">S · 75%</button>
+                    <button type="button" class="settings-preset-btn active" data-lobby-minimap-scale="1">M · 100%</button>
+                    <button type="button" class="settings-preset-btn" data-lobby-minimap-scale="1.35">L · 135%</button>
+                    <button type="button" class="settings-preset-btn" data-lobby-minimap-scale="1.7">XL · 170%</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="danger-zone-card">
+                <h3>Reset Account (Testing)</h3>
+                <p>
+                  Permanently deletes <strong>all characters, levels, gold, and gear</strong> on this account so you can restart testing cleanly with 5 fresh slots. Your login credentials remain active.
+                </p>
+                <label class="field-label" for="reset-confirm-input">Type RESET to confirm</label>
+                <input
+                  id="reset-confirm-input"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Type RESET"
+                />
+                <div class="danger-zone-actions">
+                  <button type="button" id="btn-confirm-reset-account" class="btn-danger" disabled>
+                    Reset Account &amp; Wipe All Characters
+                  </button>
+                </div>
+                <p id="settings-error" class="auth-error" hidden></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Live Game Screen -->
+      <div id="game-screen" class="game-screen" hidden>
+        <canvas id="game-canvas" aria-label="Lutik Game World"></canvas>
+
+        <!-- Top HUD -->
+        <header id="hud-top" class="hud-top">
+          <div class="hud-top-row">
+            <button
+              id="btn-menu-toggle"
+              class="hud-menu-btn"
+              type="button"
+              title="Toggle Game Menu (M)"
+              aria-controls="menu-dock"
+              aria-expanded="false"
+            >
+              <span id="menu-toggle-icon" aria-hidden="true">☰</span>
+            </button>
+
+            <div class="hud-player-strip">
+              <div class="hud-identity">
+                <span id="hud-class-badge" class="class-badge">K</span>
+                <div class="hud-name-col">
+                  <div class="hud-name-row">
+                    <strong id="hud-name">Hero</strong>
+                    <span id="hud-level" class="lvl-tag">Lv.1</span>
+                  </div>
+                  <div id="hud-zone" class="zone-tag">Valenhold Haven</div>
+                </div>
+              </div>
+
+              <div class="hud-vitals">
+                <div class="bar-wrap bar-hp">
+                  <div id="bar-hp-fill" class="bar-fill"></div>
+                  <span id="bar-hp-text" class="bar-label">HP 100/100</span>
+                </div>
+                <div class="bar-wrap bar-mp">
+                  <div id="bar-mp-fill" class="bar-fill"></div>
+                  <span id="bar-mp-text" class="bar-label">MP 50/50</span>
+                </div>
+                <div id="bar-xp-wrap" class="bar-wrap bar-xp">
+                  <div id="bar-xp-fill" class="bar-fill"></div>
+                  <span id="bar-xp-text" class="bar-label">XP 0/120</span>
+                </div>
+              </div>
+
+              <div class="hud-right-meta">
+                <div id="hud-gold" class="gold-pill">85g</div>
+                <button id="btn-zoom" class="icon-mini-btn" type="button" title="Cycle Camera Zoom">100%</button>
+                <button id="btn-sound" class="icon-mini-btn" type="button" title="Toggle Sound">SFX</button>
+              </div>
+
+              <!-- Animated +XP pop anchor right beside the existing main character XP bar -->
+              <div id="char-xp-pop-anchor" class="hud-xp-pop-anchor" aria-hidden="true"></div>
+
+              <!-- Option 1: Minimal Dynamic Skilling XP Strip (pixel icon + thin bar, shown only while skilling) -->
+              <div id="hud-skilling-bar-wrap" class="hud-skilling-bar-wrap" hidden>
+                <button
+                  id="hud-skilling-bar"
+                  class="hud-skilling-bar"
+                  type="button"
+                  aria-label="Active Skilling Progress"
+                  aria-expanded="false"
+                  title="Tap to inspect skill XP"
+                >
+                  <img id="hud-skilling-icon" class="hud-skilling-icon" alt="" draggable="false" />
+                  <div id="hud-skilling-track" class="hud-skilling-track">
+                    <div id="hud-skilling-fill" class="hud-skilling-fill"></div>
+                  </div>
+                </button>
+                <div id="hud-skilling-pop-anchor" class="hud-xp-pop-anchor is-skill-pop" aria-hidden="true"></div>
+                <div id="hud-skilling-tooltip" class="hud-skilling-tooltip" role="tooltip" hidden></div>
+              </div>
+            </div>
+
+            <button
+              id="btn-combat-feel"
+              class="hud-feel-btn is-weighty"
+              type="button"
+              title="Toggle Classic vs. New Combat Feel & Live Tuner"
+              aria-controls="combat-feel-popover"
+              aria-expanded="false"
+            >
+              <span class="hud-feel-icon" aria-hidden="true">⚔</span>
+              <span id="hud-feel-label">New Feel</span>
+            </button>
+
+            <button
+              id="btn-hud-unmount"
+              class="hud-unmount-btn"
+              type="button"
+              title="Dismount (V)"
+              aria-label="Dismount mount"
+              hidden
+            >
+              <img id="hud-unmount-icon" class="hud-unmount-sprite" alt="" draggable="false" />
+              <span class="hud-unmount-x" aria-hidden="true">✕</span>
+            </button>
+          </div>
+
+          <!-- Live Combat Feel Lab Popover (Classic vs. New Feel + Per-Class Movement Sliders) -->
+          <div
+            id="combat-feel-popover"
+            class="combat-feel-popover"
+            role="dialog"
+            aria-label="Combat Feel Tuner"
+            hidden
+          >
+            <div class="combat-feel-head">
+              <div>
+                <strong>Combat Feel Test Lab</strong>
+                <span class="combat-feel-sub">Save Slot #2 · Live Side-by-Side Comparison</span>
+              </div>
+              <button
+                id="btn-combat-feel-close"
+                class="combat-feel-close"
+                type="button"
+                aria-label="Close Combat Feel Tuner"
+              >✕</button>
+            </div>
+
+            <div class="combat-feel-mode-row" role="group" aria-label="Combat Feel Mode">
+              <button
+                id="btn-feel-mode-weighty"
+                class="combat-feel-seg active"
+                type="button"
+                data-feel-mode="weighty"
+              >
+                New Combat Feel
+              </button>
+              <button
+                id="btn-feel-mode-classic"
+                class="combat-feel-seg"
+                type="button"
+                data-feel-mode="classic"
+              >
+                Classic Lutik
+              </button>
+            </div>
+
+            <div id="combat-feel-sliders" class="combat-feel-sliders">
+              <div class="combat-feel-group">
+                <div class="combat-feel-label-row">
+                  <span>Knight / Melee Swings</span>
+                  <strong id="feel-knight-val">Stop + Step-In</strong>
+                </div>
+                <div class="combat-feel-presets" role="group" aria-label="Knight Swing Movement">
+                  <button type="button" class="combat-feel-chip" data-knight-preset="stop">Full Stop</button>
+                  <button type="button" class="combat-feel-chip active" data-knight-preset="step">Step-In</button>
+                  <button type="button" class="combat-feel-chip" data-knight-preset="slow">Slow Walk</button>
+                  <button type="button" class="combat-feel-chip" data-knight-preset="free">Free Move</button>
+                </div>
+              </div>
+
+              <label class="combat-feel-slider-row">
+                <div class="combat-feel-label-row">
+                  <span>Bowman Draw-Walk Speed</span>
+                  <strong id="feel-bowman-val">45%</strong>
+                </div>
+                <input
+                  id="feel-bowman-slider"
+                  type="range"
+                  min="20"
+                  max="100"
+                  step="5"
+                  value="45"
+                />
+              </label>
+
+              <label class="combat-feel-slider-row">
+                <div class="combat-feel-label-row">
+                  <span>Mage Floaty Cast Speed</span>
+                  <strong id="feel-mage-val">72%</strong>
+                </div>
+                <input
+                  id="feel-mage-slider"
+                  type="range"
+                  min="40"
+                  max="100"
+                  step="2"
+                  value="72"
+                />
+              </label>
+
+              <label class="combat-feel-check-row">
+                <input id="feel-dodge-cancel" type="checkbox" checked />
+                <span>Dodge Roll / Step / Blink cancels swing lock</span>
+              </label>
+
+              <div class="combat-feel-foot">
+                <span class="combat-feel-hint">3-hit combos + Bonk, Cleave, Circle &amp; Focus animations live!</span>
+                <button id="btn-feel-reset" class="combat-feel-reset" type="button">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-skills-row" aria-hidden="true">
+            <span id="hud-skill-offense" class="skill-chip">Melee Lv.1 (0%)</span>
+            <span id="hud-skill-defense" class="skill-chip">Defense Lv.1 (0%)</span>
+            <span id="hud-ping" class="skill-chip skill-chip-muted">Realm</span>
+          </div>
+
+          <!-- Compact Icon-Only Status Effects Tray (Buffs & Debuffs) + Tap-to-Inspect Popover -->
+          <div class="hud-status-wrap">
+            <div id="hud-buffs" class="hud-buffs-row" role="group" aria-label="Active Status Effects" hidden></div>
+            <div id="buff-popover" class="buff-popover" role="dialog" aria-label="Status Effect Details" hidden></div>
+          </div>
+
+          <!-- Pinned Mini Quest Tracker Pill (1-line translucent objective HUD) -->
+          <div id="pinned-quest-hud" class="pinned-quest-hud" role="region" aria-label="Pinned Quest Tracker" hidden>
+            <button id="btn-pinned-quest-open" class="pinned-quest-open" type="button" title="Open Pinned Quest Journal">
+              <span class="pinned-quest-pin" aria-hidden="true"><img class="px-icon px-icon-sm" data-px-icon="pin" alt="" draggable="false" /></span>
+              <span class="pinned-quest-text">
+                <strong id="pinned-quest-title">Quest</strong>
+                <span id="pinned-quest-obj">Objective</span>
+              </span>
+            </button>
+            <button id="btn-pinned-quest-unpin" class="pinned-quest-unpin" type="button" aria-label="Unpin Quest" title="Unpin Quest">✕</button>
+          </div>
+
+          <!-- Incoming Party / Guild Invite Banner -->
+          <div id="invite-banner" class="invite-banner" role="status" aria-live="polite" hidden></div>
+
+          <!-- Condensed Top-Center Floating Stack (Target Pill, Compact PQ Strip & Reconnect Notice) -->
+          <div class="hud-center-stack">
+            <div id="reconnect-banner" class="reconnect-banner" role="status" aria-live="polite" hidden>
+              <span class="reconnect-dot" aria-hidden="true"></span>
+              <span id="reconnect-status-text">Connection lost — Reconnecting…</span>
+              <button id="btn-reconnect-now" class="reconnect-retry-btn" type="button">Retry</button>
+              <button id="btn-reconnect-lobby" class="reconnect-lobby-btn" type="button" hidden>Return to Lobby</button>
+            </div>
+
+            <!-- Compact Group Ready Check Banner (shown when Party Leader initiates a Ready Check) -->
+            <div id="ready-check-banner" class="ready-check-banner" role="status" aria-live="polite" hidden></div>
+
+            <!-- Compact Translucent Starfall Isle (Tutorial Island) Task Bar (cleanly behind #window-layer menus) -->
+            <div id="tutorial-tracker" class="tutorial-tracker" role="region" aria-label="Starfall Isle Tutorial" hidden></div>
+
+            <!-- Compact Friendly 1v1 Duel Challenge / Active Sparring Pill -->
+            <div id="duel-banner" class="ready-check-banner duel-banner" role="status" aria-live="polite" hidden></div>
+
+            <!-- Active Monster Target Frame (1-Line Compact Pill) -->
+            <div id="target-frame" class="target-frame" hidden>
+              <div class="target-header">
+                <span id="target-name">Emerald Slime</span>
+                <span id="target-aggro-tag" class="target-aggro-tag" hidden></span>
+                <span id="target-level">Lv.1</span>
+              </div>
+              <div class="bar-wrap bar-target">
+                <div id="target-hp-fill" class="bar-fill"></div>
+                <span id="target-hp-text" class="bar-label">75 / 75</span>
+              </div>
+              <div id="target-cast-wrap" class="target-cast-wrap" hidden>
+                <div id="target-cast-fill" class="target-cast-fill"></div>
+                <span id="target-cast-text" class="target-cast-text"></span>
+              </div>
+            </div>
+
+            <!-- Compact Target Debuff / Status Strip (Chill, Burn, Poison, Bleed, Exposed, Vuln, P2, Ward) -->
+            <div id="target-status-wrap" class="target-status-wrap" hidden>
+              <div id="target-status-strip" class="target-status-strip" role="group" aria-label="Target Status Effects"></div>
+              <div id="target-status-popover" class="buff-popover target-status-popover" role="dialog" aria-label="Target Status Details" hidden></div>
+            </div>
+
+            <!-- Toggleable Live Combat Meter (DPS / HPS / Crit% + Ability Breakdown) -->
+            <div id="hud-dps-wrap" class="hud-dps-wrap" hidden>
+              <button id="btn-hud-dps" class="hud-dps-pill" type="button" title="Tap for ability DPS/HPS breakdown">
+                <span id="hud-dps-summary">DPS 0</span>
+              </button>
+              <div id="hud-dps-popover" class="hud-dps-popover" hidden></div>
+            </div>
+
+            <!-- Active Party Quest Objective Banner (Condensed 2-Line Strip) -->
+            <div id="pq-banner" class="pq-banner" hidden>
+              <div class="pq-banner-top">
+                <strong id="pq-stage-title">Stage 1: Seal Breakers</strong>
+                <div class="pq-banner-right">
+                  <span id="pq-timer" class="pq-timer">09:59</span>
+                  <button id="btn-leave-pq" class="btn-leave-pq" type="button" hidden>Leave</button>
+                </div>
+              </div>
+              <div class="pq-banner-sub">
+                <span id="pq-objective" class="pq-objective">Defeat 5 Crypt Guardians</span>
+                <div class="bar-wrap bar-pq">
+                  <div id="pq-progress-fill" class="bar-fill"></div>
+                  <span id="pq-progress-text" class="bar-label">0 / 5</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Translucent Square Realm Event Icons (World Boss & World Buffs) + Tap-to-Open Tooltip -->
+            <div id="realm-events-wrap" class="realm-events-wrap" hidden>
+              <div id="realm-events-tray" class="realm-events-tray" role="group" aria-label="Realm Events">
+                <button
+                  id="btn-realm-wb"
+                  class="realm-event-icon-btn realm-event-wb"
+                  type="button"
+                  aria-expanded="false"
+                  aria-label="World Boss Event"
+                  hidden
+                >
+                  <img id="realm-wb-icon" class="realm-event-sprite" alt="" draggable="false" />
+                  <span class="realm-event-dot" aria-hidden="true"></span>
+                </button>
+                <button
+                  id="btn-realm-buff"
+                  class="realm-event-icon-btn realm-event-buff"
+                  type="button"
+                  aria-expanded="false"
+                  aria-label="World Buff Event"
+                  hidden
+                >
+                  <img id="realm-buff-icon" class="realm-event-sprite" alt="" draggable="false" />
+                </button>
+                <button
+                  id="btn-realm-market"
+                  class="realm-event-icon-btn realm-event-market"
+                  type="button"
+                  aria-expanded="false"
+                  aria-label="Grand Exchange Sales Notification"
+                  hidden
+                >
+                  <img class="realm-event-sprite" data-px-icon="coin" alt="" draggable="false" />
+                  <span id="realm-market-badge" class="realm-event-badge">1</span>
+                </button>
+              </div>
+              <div
+                id="realm-event-popover"
+                class="realm-event-popover"
+                role="dialog"
+                aria-label="Realm Event Details"
+                hidden
+              ></div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Death Recap Card & Revive Protection Overlay -->
+        <div id="death-recap-overlay" class="death-recap-overlay" role="dialog" aria-modal="true" aria-label="Defeated — Death Recap" hidden>
+          <div class="death-recap-card">
+            <div class="death-recap-head">
+              <img class="px-icon px-icon-md" data-px-icon="biome_skull" alt="" draggable="false" />
+              <div>
+                <h2 class="death-recap-title">You Were Defeated</h2>
+                <div id="death-recap-sub" class="death-recap-sub">Slain by Unknown Foe</div>
+              </div>
+            </div>
+            <div class="death-recap-section-label">Last 3 Hits Taken</div>
+            <div id="death-recap-hits" class="death-recap-hits"></div>
+            <div class="death-recap-grace-note">Reviving restores full HP/MP and grants 5s of Sanctuary Grace protection.</div>
+            <button id="btn-death-revive" class="btn-primary death-recap-revive-btn" type="button">
+              Revive in Valenhold Sanctuary
+            </button>
+          </div>
+        </div>
+
+        <!-- Party Member Sidebar -->
+        <aside id="party-sidebar" class="party-sidebar" hidden></aside>
+
+        <!-- Persistent Always-Available Translucent Chat Box (Collapsible like Party List) -->
+        <section id="hud-chat-box" class="hud-chat-box" aria-label="Realm Chat">
+          <div class="hud-chat-header">
+            <button
+              id="btn-hud-chat-toggle"
+              class="hud-chat-toggle"
+              type="button"
+              aria-expanded="true"
+              aria-controls="hud-chat-body"
+              title="Minimize chat"
+            >
+              <span class="hud-chat-title"><img class="px-icon px-icon-sm" data-px-icon="chat" alt="" draggable="false" /> Chat</span>
+              <span id="hud-chat-unread" class="hud-chat-unread" hidden>0</span>
+              <span id="hud-chat-chevron" class="hud-chat-chevron" aria-hidden="true">▾</span>
+            </button>
+            <button
+              id="btn-hud-chat-popout"
+              class="hud-chat-popout-btn"
+              type="button"
+              title="Open Full Chat &amp; Emotes"
+              aria-label="Open Full Chat Window"
+            >
+              ⤢
+            </button>
+          </div>
+          <div id="hud-chat-body" class="hud-chat-body">
+            <div id="hud-chat-messages" class="hud-chat-messages" aria-live="polite"></div>
+            <div id="hud-chat-emote-tray" class="hud-chat-emote-tray" role="group" aria-label="Quick Pixel Emotes" hidden></div>
+            <form id="hud-chat-form" class="hud-chat-form">
+              <button
+                id="btn-hud-chat-channel"
+                class="hud-chat-channel-btn"
+                type="button"
+                title="Switch chat channel (Global / Party / Guild)"
+              >
+                G
+              </button>
+              <input
+                id="hud-chat-input"
+                class="hud-chat-input"
+                type="text"
+                maxlength="180"
+                placeholder="Type to chat... (/wave)"
+                autocomplete="off"
+              />
+              <button
+                id="btn-hud-chat-emotes"
+                class="hud-chat-emote-btn"
+                type="button"
+                title="Pixel Emotes (Y)"
+                aria-label="Toggle Pixel Emotes"
+                aria-expanded="false"
+                aria-controls="hud-chat-emote-tray"
+              >
+                <img id="hud-chat-emote-icon" class="hud-chat-emote-icon" alt="" draggable="false" />
+              </button>
+              <button class="hud-chat-send-btn" type="submit" aria-label="Send chat message" title="Send">➤</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Subtle Bottom-Left Corner Hint + Dynamic Floating Analog Stick -->
+        <div id="joystick-hint" class="joystick-hint" aria-hidden="true">
+          <div class="joystick-hint-ring"></div>
+          <span class="joystick-hint-dot"></span>
+        </div>
+        <div id="joystick-base" class="joystick-base" hidden aria-hidden="true">
+          <div class="joystick-knob" id="joystick-knob"></div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+        <!-- Interactive Fishing Reel-In Mini-Game Overlay -->
+        <section id="fishing-minigame" class="skilling-overlay fishing-overlay" aria-label="Fishing Mini-Game" hidden>
+          <div class="skilling-overlay-head">
+            <img id="fish-mg-icon" class="skilling-overlay-icon" src="" alt="" draggable="false" />
+            <div class="skilling-overlay-title-col">
+              <strong id="fish-mg-title">Shallow Pool</strong>
+              <span id="fish-mg-sub">Fishing Lv.1 • Pole T1</span>
+            </div>
+            <button id="btn-fish-cancel" class="skilling-close-btn" type="button" aria-label="Stop Fishing">✕</button>
+          </div>
+          <div id="fish-mg-status" class="fish-mg-status waiting">Waiting for a bite...</div>
+          <div id="fish-mg-track" class="fish-mg-track" aria-label="Fishing Tension Gauge">
+            <div id="fish-mg-zone" class="fish-mg-zone"></div>
+            <div id="fish-mg-fish" class="fish-mg-fish" aria-hidden="true"><img class="px-icon px-icon-lg" data-px-icon="node_fish" alt="" draggable="false" /></div>
+          </div>
+          <div class="fish-mg-progress-wrap">
+            <div id="fish-mg-progress-fill" class="fish-mg-progress-fill"></div>
+          </div>
+          <div class="skilling-overlay-actions">
+            <button id="btn-fish-reel" class="btn-fish-reel" type="button">HOLD TO REEL</button>
+            <button id="btn-fish-recast" class="btn-primary btn-fish-recast" type="button" hidden>Cast Again</button>
+          </div>
+        </section>
+
+        <!-- Interactive Woodcutting Sweet-Spot Overlay -->
+        <section id="woodcut-overlay" class="skilling-overlay woodcut-overlay" aria-label="Woodcutting" hidden>
+          <div class="skilling-overlay-head">
+            <img id="wc-icon" class="skilling-overlay-icon" src="" alt="" draggable="false" />
+            <div class="skilling-overlay-title-col">
+              <strong id="wc-title">Chopping Oak Tree</strong>
+              <span id="wc-hp-text">Timber 3 / 3 • Axe T1</span>
+            </div>
+            <button id="btn-wc-cancel" class="skilling-close-btn" type="button" aria-label="Stop Chopping">✕</button>
+          </div>
+          <div class="wc-track" aria-label="Timber Sweet-Spot Meter">
+            <div class="wc-sweet-zone"></div>
+            <div id="wc-pointer" class="wc-pointer"></div>
+          </div>
+          <div class="skilling-overlay-actions">
+            <button id="btn-wc-strike" class="btn-wc-strike" type="button">CRIT CHOP (SPC)</button>
+          </div>
+        </section>
+
+        <!-- Bottom-Right Radial Combat Cluster + Separate Side Consumable Slots -->
+        <footer id="hud-bottom" class="hud-bottom">
+          <div id="combat-cluster" class="combat-cluster">
+            <!-- Contextual Action Pills Stack (NPC Interact, Gathering/Crafting, Loot Grab) -->
+            <div class="context-pills-stack" aria-label="Nearby Interactions">
+              <!-- Quick Loot Pill (pops when loot is nearby) -->
+              <button id="btn-loot-nearby" class="loot-pill-btn" type="button" hidden>
+                <span class="loot-pill-key">F</span>
+                <span>Grab Loot</span>
+              </button>
+
+              <!-- Contextual Gather / Cook / Smith Pill (pops near Fishing Spot, Tree, Ore, Campfire, Anvil) -->
+              <button id="btn-skill-nearby" class="loot-pill-btn skill-pill-btn" type="button" hidden>
+                <span class="loot-pill-key">G</span>
+                <span id="skill-nearby-label">Fish</span>
+              </button>
+
+              <!-- Contextual NPC Interact Pill (pops when standing near any NPC as a touch/key alternative) -->
+              <button id="btn-npc-nearby" class="loot-pill-btn npc-pill-btn" type="button" hidden>
+                <span class="loot-pill-key">T</span>
+                <span id="npc-nearby-badge" class="npc-pill-badge" aria-hidden="true"><img class="px-icon px-icon-sm" data-px-icon="chat" alt="" draggable="false" /></span>
+                <span id="npc-nearby-label">Talk</span>
+              </button>
+            </div>
+
+            <!-- Flexible Side Quick Consumable Slots (bind any Potion or Cooked Food in Bag!) -->
+            <button id="btn-mp-pot" class="side-flask-btn flask-mp" type="button" title="Quick Slot E">
+              <span class="flask-key">E</span>
+              <span id="mp-pot-icon" class="flask-icon" aria-hidden="true"></span>
+              <span id="mp-pot-count" class="flask-count">0</span>
+            </button>
+
+            <button id="btn-hp-pot" class="side-flask-btn flask-hp" type="button" title="Quick Slot Q">
+              <span class="flask-key">Q</span>
+              <span id="hp-pot-icon" class="flask-icon" aria-hidden="true"></span>
+              <span id="hp-pot-count" class="flask-count">0</span>
+            </button>
+
+            <!-- Option #1 Radial Arc of 3 Customizable Ability Slots -->
+            <div id="spell-slots" class="radial-spell-slots"></div>
+
+            <!-- Action Bar Swap Toggle (Option #1 position, cycles configured bars) -->
+            <button
+              id="btn-bar-swap"
+              class="bar-swap-btn"
+              type="button"
+              title="Swap Action Bar (Tab)"
+              aria-label="Swap Action Bar"
+            >
+              <span class="bar-swap-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14l-3.5-3.5"/><path d="M20 15H6l3.5 3.5"/></svg>
+              </span>
+              <span id="bar-swap-count" class="bar-swap-count">1/2</span>
+            </button>
+
+            <!-- Crimson Basic Attack Orb / Analog Aim Stick (Bottom-Right Anchor) -->
+            <button
+              id="btn-auto-attack"
+              class="auto-attack-btn"
+              type="button"
+              title="Basic Attack — Tap for auto-aim, hold &amp; drag to aim 360° (Space)"
+              aria-label="Basic Attack — tap for auto-aim, hold and drag to aim"
+            >
+              <span id="attack-stick-ring" class="attack-stick-ring" aria-hidden="true"></span>
+              <span id="attack-stick-knob" class="attack-stick-knob" aria-hidden="true">
+                <span class="auto-attack-key">SPC</span>
+                <span id="auto-attack-icon" class="auto-attack-icon"></span>
+                <span class="auto-attack-label">ATK</span>
+              </span>
+            </button>
+          </div>
+        </footer>
+
+        <!-- Unified Pixel-Stone Multi-Window & Menu Stacking Layer (cleanly above #hud-top and #hud-bottom!) -->
+        <section id="window-layer" class="window-layer" aria-label="Game Menus and Floating Windows">
+          <!-- Persistent Floating Pixel-Stone Game Menu (Click to Bring to Foreground Anytime!) -->
+          <nav id="menu-dock" class="menu-dock" aria-label="Game Menus" hidden>
+            <div id="menu-dock-header" class="menu-dock-titlebar" title="Drag to move menu • Click to bring forward">
+              <strong id="dock-hero-zone" class="menu-dock-zone">Hero • Valenhold Haven</strong>
+              <div class="menu-dock-meta-right">
+                <span id="dock-gold" class="gold-pill">85g</span>
+                <span id="dock-ping" class="skill-chip skill-chip-muted">Realm</span>
+                <button id="dock-zoom" class="icon-mini-btn" type="button" title="Cycle Camera Zoom">100%</button>
+                <button id="dock-music" class="icon-mini-btn active" type="button" title="Toggle Background Music">♪ ON</button>
+                <button id="dock-sound" class="icon-mini-btn active" type="button" title="Toggle Sound Effects">SFX</button>
+                <button id="dock-close-menu" class="window-x-btn" type="button" aria-label="Hide Menu" title="Hide Menu (M)">✕</button>
+              </div>
+            </div>
+
+            <div class="menu-dock-subbar">
+              <div class="menu-dock-skills-row">
+                <span id="dock-skill-offense" class="skill-chip">Melee Lv.1 (0%)</span>
+                <span id="dock-skill-defense" class="skill-chip">Defense Lv.1 (0%)</span>
+                <span id="dock-music-track" class="skill-chip skill-chip-music" title="Current Zone Music">♪ Floral Square of Valenhold</span>
+              </div>
+              <button id="dock-close-all" class="dock-close-all-btn" type="button" hidden>Close All</button>
+            </div>
+
+            <div id="dock-tutorial-tip" class="dock-tutorial-tip" hidden></div>
+
+            <div class="menu-dock-grid" role="group" aria-label="Core Game Menu">
+              <button type="button" class="dock-btn dock-tone-char" data-modal="character" id="dock-character" title="Character &amp; Worn Equipment (C)">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="character" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Character</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-bag" data-modal="inventory" id="dock-inventory" title="Backpack &amp; Quick Slots (I / B)">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-badge" id="dock-badge-inventory" hidden></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="inventory" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Bag</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-talents" data-modal="talents" id="dock-talents" title="Character Stats (K)">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-badge dock-badge-gold" id="dock-badge-talents" hidden></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="talents" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Stats</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-spells" data-modal="spells" id="dock-spells" title="Abilities">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-badge dock-badge-sp" id="dock-badge-spells" hidden></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="spells" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Abilities</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-skills" data-modal="skills" id="dock-skills" title="Skills, Collection Log &amp; Diaries">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="skills" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Skills</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-slayer" data-modal="slayer" id="dock-slayer" title="Slayer Tasks, Streak &amp; Rewards">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-badge" id="dock-badge-slayer" hidden></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="slayer" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Slayer</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-map" data-modal="world_map" id="dock-world-map" title="Interactive World Map &amp; Fast Travel (N)">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="world_map" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">World</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-pets" id="dock-mount" title="Ride / Dismount Owned Mount (V)">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="mount" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Mount</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-quests" data-modal="quests" id="dock-quests" title="Quest List, Journal &amp; Daily Bounties (J)">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-badge dock-badge-gold" id="dock-badge-quests" hidden></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="quests" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Quests</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-party" data-modal="party" id="dock-party" title="Parties, Endless Trial Arena, Rifts &amp; Dungeon PQs">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-badge" id="dock-badge-party" hidden></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="party" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Party</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-guild" data-modal="guild" id="dock-guild" title="Guild Hall &amp; Perks">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-badge" id="dock-badge-guild" hidden></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="guild" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Guild</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-friends" data-modal="friends" id="dock-friends" title="Friends List, Nearby Heroes, Inspect &amp; Trade">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-badge" id="dock-badge-friends" hidden></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="friends" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Friends</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-tone-settings" data-modal="settings" id="dock-settings" title="Audio, Music &amp; Display Settings">
+                <span class="dock-open-dot" aria-hidden="true"></span>
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="settings" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Settings</span>
+              </button>
+
+              <button type="button" class="dock-btn dock-btn-heroes" id="dock-switch-char" title="Switch Hero / Character Select">
+                <span class="dock-icon" aria-hidden="true">
+                  <img class="dock-pixel-icon" data-menu-icon="heroes" alt="" draggable="false" />
+                </span>
+                <span class="dock-label">Heroes</span>
+              </button>
+            </div>
+          </nav>
+
+          <!-- Compact Floating Player Action Popover (shown when tapping a nearby hero on the world canvas) -->
+          <div id="player-action-popover" class="player-action-popover" role="dialog" aria-label="Player Actions" hidden></div>
+
+          <!-- Compact Floating Zone Signpost Info Tooltip (shown when tapping a roadside zone signpost) -->
+          <div id="signpost-popover" class="signpost-popover" role="dialog" aria-label="Zone Signpost Info" hidden></div>
+
+          <!-- Compact 1-Tap Skilling Tool Equip / Weapon Swap-Back Pill -->
+          <div id="tool-swap-pill" class="tool-swap-pill" role="region" aria-label="Quick Tool Swap" hidden></div>
+
+          <!-- Subtle Biome-Tinted Zone Transition Fade Overlay -->
+          <div id="zone-transition-overlay" class="zone-transition-overlay" aria-hidden="true">
+            <div id="zone-transition-title" class="zone-transition-title"></div>
+            <div id="zone-transition-sub" class="zone-transition-sub"></div>
+          </div>
+        </section>
+
+        <!-- Non-blocking Viewport Overlay for Starfall Academy Guided Menu Arrows -->
+        <div id="tutorial-arrow-layer" class="tutorial-arrow-layer" aria-hidden="true" hidden></div>
+
+        <!-- New-Character Starfall Isle Waking-Up Intro Screen -->
+        <div
+          id="starfall-intro-overlay"
+          class="starfall-intro-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Welcome to Lutik"
+          hidden
+        >
+          <canvas id="starfall-intro-canvas" class="starfall-intro-canvas"></canvas>
+          <div id="starfall-eyelid-top" class="starfall-eyelid starfall-eyelid-top" aria-hidden="true"></div>
+          <div id="starfall-eyelid-bottom" class="starfall-eyelid starfall-eyelid-bottom" aria-hidden="true"></div>
+
+          <button id="btn-starfall-intro-skip" class="starfall-intro-skip" type="button">Skip ›</button>
+
+          <div class="starfall-intro-card-wrap">
+            <div id="starfall-intro-card" class="starfall-intro-card">
+              <div class="starfall-intro-kicker">
+                <span class="starfall-intro-rule" aria-hidden="true"></span>
+                <span>✦ Starfall Isle Dawn ✦</span>
+                <span class="starfall-intro-rule" aria-hidden="true"></span>
+              </div>
+              <h2 class="starfall-intro-title">Welcome to Lutik</h2>
+              <p class="starfall-intro-sub">Your adventure begins here.</p>
+              <p id="starfall-intro-flavor" class="starfall-intro-flavor"></p>
+              <button id="btn-starfall-intro-begin" class="btn-primary starfall-intro-begin" type="button">
+                Begin Adventure →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Starfall Isle → Valenhold Haven Harbor Sailing Cutscene Overlay -->
+        <div
+          id="starfall-sail-overlay"
+          class="starfall-sail-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sailing to Valenhold Haven"
+          hidden
+        >
+          <canvas id="starfall-sail-canvas" class="starfall-intro-canvas"></canvas>
+          <button id="btn-starfall-sail-skip" class="starfall-intro-skip" type="button">Skip ›</button>
+          <div class="starfall-sail-banner-wrap">
+            <div class="starfall-sail-banner">
+              <div class="starfall-intro-kicker">
+                <span class="starfall-intro-rule" aria-hidden="true"></span>
+                <span id="starfall-sail-kicker">✦ Setting Sail from Starfall Isle ✦</span>
+                <span class="starfall-intro-rule" aria-hidden="true"></span>
+              </div>
+              <h2 id="starfall-sail-title" class="starfall-sail-title">Voyage to Valenhold Haven</h2>
+              <p id="starfall-sail-sub" class="starfall-sail-sub"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
