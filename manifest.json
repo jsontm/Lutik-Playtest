@@ -1,6 +1,6 @@
 {
-  "name": "Lutik Playtest — Combat Feel",
-  "short_name": "Lutik Test",
+  "name": "Lutik — Retro 2D MMORPG",
+  "short_name": "Lutik",
   "description": "Retro 2D tile-based MMORPG with Knights, Wizards, Bowmen, rarity loot, +10 gear forging, and cooperative Party Quests.",
   "start_url": "./",
   "display": "standalone",
