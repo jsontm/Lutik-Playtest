@@ -24,14 +24,14 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <title>Lutik Playtest • Round 24</title>
-    <script type="module" crossorigin src="./assets/index-DSBIlxL0.js"></script>
+    <title>Lutik Playtest • Round 25</title>
+    <script type="module" crossorigin src="./assets/index-B-aMiB0Y.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/shared-Da-iZT0-.js">
     <link rel="modulepreload" crossorigin href="./assets/sprites-Fod8SWQl.js">
-    <link rel="modulepreload" crossorigin href="./assets/modals-D1fk-Kae.js">
+    <link rel="modulepreload" crossorigin href="./assets/modals-D4Th4bt2.js">
     <link rel="modulepreload" crossorigin href="./assets/audio-DzghGro-.js">
     <link rel="modulepreload" crossorigin href="./assets/renderer-B74PpUKI.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-TLzuszqc.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-ByeTmbrQ.css">
   </head>
   <body>
     <div id="app">
@@ -491,22 +491,22 @@
             <span id="hud-ping" class="skill-chip skill-chip-muted">Realm</span>
           </div>
 
+          <!-- Pinned Mini Quest Tracker Card (rock-steady above buffs so buffs never bounce it!) -->
+          <div id="pinned-quest-hud" class="pinned-quest-hud" role="region" aria-label="Pinned Quest Tracker" hidden>
+            <button id="btn-pinned-quest-open" class="pinned-quest-open" type="button" title="Open Pinned Quest Journal">
+              <span class="pinned-quest-head">
+                <span class="pinned-quest-pin" aria-hidden="true"><img class="px-icon px-icon-sm" data-px-icon="pin" alt="" draggable="false" /></span>
+                <strong id="pinned-quest-title">Quest</strong>
+              </span>
+              <span id="pinned-quest-obj" class="pinned-quest-obj">Objective</span>
+            </button>
+            <button id="btn-pinned-quest-unpin" class="pinned-quest-unpin" type="button" aria-label="Unpin Quest" title="Unpin Quest">✕</button>
+          </div>
+
           <!-- Compact Icon-Only Status Effects Tray (Buffs & Debuffs) + Tap-to-Inspect Popover -->
           <div class="hud-status-wrap">
             <div id="hud-buffs" class="hud-buffs-row" role="group" aria-label="Active Status Effects" hidden></div>
             <div id="buff-popover" class="buff-popover" role="dialog" aria-label="Status Effect Details" hidden></div>
-          </div>
-
-          <!-- Pinned Mini Quest Tracker Pill (1-line translucent objective HUD) -->
-          <div id="pinned-quest-hud" class="pinned-quest-hud" role="region" aria-label="Pinned Quest Tracker" hidden>
-            <button id="btn-pinned-quest-open" class="pinned-quest-open" type="button" title="Open Pinned Quest Journal">
-              <span class="pinned-quest-pin" aria-hidden="true"><img class="px-icon px-icon-sm" data-px-icon="pin" alt="" draggable="false" /></span>
-              <span class="pinned-quest-text">
-                <strong id="pinned-quest-title">Quest</strong>
-                <span id="pinned-quest-obj">Objective</span>
-              </span>
-            </button>
-            <button id="btn-pinned-quest-unpin" class="pinned-quest-unpin" type="button" aria-label="Unpin Quest" title="Unpin Quest">✕</button>
           </div>
 
           <!-- Incoming Party / Guild Invite Banner -->
