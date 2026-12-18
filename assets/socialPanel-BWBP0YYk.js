@@ -1,4 +1,4 @@
-import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_jFhWZP.js";import{n as s,k as Le,m as y,o as ce,q as qe,L as Re,R as Ne,t as Ge,u as K,v as Se,d as V,w as J,x as $e,y as oe,z as re,A as He,B as Be,C as ze,E as Oe}from"./modals-BzUpLuSp.js";import{ba as De,C as Y,$ as Z,bw as je,U as Fe,bx as pe,by as ee,bz as We,bA as Ue,bB as Xe,bC as Qe,bD as Ee,bE as ue,bF as Ve,p as Ke,R as O,N as fe,aq as Ye,bG as W,bH as Ze,bI as Je,aA as et,bJ as tt,I as he,bK as xe,bL as at,bM as st,bN as we,bO as me,aB as lt,b9 as Te,bP as it,bQ as Ie,bR as ve}from"./shared-D5iMGEDQ.js";let te="party",ae="all";const be=[{id:"pq",label:"Party Quests"},{id:"rift",label:"Arcane Rifts"},{id:"trial",label:"Endless Trial"},{id:"world_boss",label:"World Boss"},{id:"open_world",label:"Open World"}];function ge(e,a){const{player:l,parties:o,pendingPartyInvites:P,nearbyPlayers:R}=a,k=o.find(t=>t.id===l.partyId)??null,L=!!(k&&k.leaderId===l.id),B=o.filter(t=>!!t.lfg).sort((t,v)=>(v.lfg?.postedAt??0)-(t.lfg?.postedAt??0)),u=`
+import{p as T,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-B1W4IxPo.js";import{n as s,k as Le,m as y,o as ce,q as qe,L as Re,R as Ne,t as Ge,u as K,v as Se,d as V,w as J,x as $e,y as oe,z as re,A as He,B as Be,C as ze,E as Oe}from"./modals-D2VD8qtH.js";import{bc as De,C as Y,$ as Z,by as je,U as Fe,bz as pe,bA as ee,bB as We,bC as Ue,bD as Xe,bE as Qe,bF as Ee,bG as ue,bH as Ve,q as Ke,R as O,N as fe,as as Ye,bI as W,bJ as Ze,bK as Je,aC as et,bL as tt,I as he,bM as xe,bN as at,bO as st,bP as Te,bQ as me,aD as lt,bb as we,bR as it,bS as Ie,bT as ve}from"./shared-Da-iZT0-.js";let te="party",ae="all";const be=[{id:"pq",label:"Party Quests"},{id:"rift",label:"Arcane Rifts"},{id:"trial",label:"Endless Trial"},{id:"world_boss",label:"World Boss"},{id:"open_world",label:"Open World"}];function ge(e,a){const{player:l,parties:o,pendingPartyInvites:P,nearbyPlayers:R}=a,k=o.find(t=>t.id===l.partyId)??null,L=!!(k&&k.leaderId===l.id),B=o.filter(t=>!!t.lfg).sort((t,v)=>(v.lfg?.postedAt??0)-(t.lfg?.postedAt??0)),u=`
     <div class="talents-tabs" role="tablist">
       <button type="button" role="tab" class="talents-tab-btn${te==="party"?" active":""}" data-party-tab="party">
         Party &amp; Dungeons
@@ -7,7 +7,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
         Party Finder (${B.length})
       </button>
     </div>
-  `;if(te==="lfg"){const t=!k||L,v=k?.lfg??null,T=[`<button type="button" class="hs-cat-pill${ae==="all"?" active":""}" data-lfg-filter="all">All (${B.length})</button>`,...be.map($=>{const H=B.filter(g=>g.lfg?.activity===$.id).length;return`<button type="button" class="hs-cat-pill${ae===$.id?" active":""}" data-lfg-filter="${$.id}">${s($.label)}${H>0?` (${H})`:""}</button>`})].join(""),i=ae==="all"?B:B.filter($=>$.lfg?.activity===ae),p=i.length===0?'<div class="pq-card" style="color:var(--ink-muted); font-size:0.78rem;">No open listings match this filter yet. Post your own group above so nearby and online heroes can 1-tap join!</div>':i.map($=>{const H=$.lfg,g=be.find(Q=>Q.id===H.activity)?.label??H.activity,D=k?.id===$.id,X=$.members.length>=W,ie=!D&&l.level<H.minLevel,de=$.members.map(Q=>{const _e=Q.subClass?Z[Q.subClass]?.name:Y[Q.classId].name;return`<span class="item-rarity-pill">${Q.id===$.leaderId?"★ ":""}${s(Q.name)} Lv.${Q.level} ${s(_e)}</span>`}).join("");return`
+  `;if(te==="lfg"){const t=!k||L,v=k?.lfg??null,w=[`<button type="button" class="hs-cat-pill${ae==="all"?" active":""}" data-lfg-filter="all">All (${B.length})</button>`,...be.map($=>{const H=B.filter(g=>g.lfg?.activity===$.id).length;return`<button type="button" class="hs-cat-pill${ae===$.id?" active":""}" data-lfg-filter="${$.id}">${s($.label)}${H>0?` (${H})`:""}</button>`})].join(""),i=ae==="all"?B:B.filter($=>$.lfg?.activity===ae),p=i.length===0?'<div class="pq-card" style="color:var(--ink-muted); font-size:0.78rem;">No open listings match this filter yet. Post your own group above so nearby and online heroes can 1-tap join!</div>':i.map($=>{const H=$.lfg,g=be.find(Q=>Q.id===H.activity)?.label??H.activity,D=k?.id===$.id,X=$.members.length>=W,ie=!D&&l.level<H.minLevel,de=$.members.map(Q=>{const _e=Q.subClass?Z[Q.subClass]?.name:Y[Q.classId].name;return`<span class="item-rarity-pill">${Q.id===$.leaderId?"★ ":""}${s(Q.name)} Lv.${Q.level} ${s(_e)}</span>`}).join("");return`
                 <div class="pq-card" style="border-color:${D?"var(--gold-bright)":"rgba(255,215,130,0.22)"};">
                   <div class="pq-card-head">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -45,9 +45,9 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
             </div>
           </form>`:'<div class="item-stats-line">Only the Party Leader can post or update your party’s listing.</div>'}
       </div>
-      <div class="hs-cat-group">${T}</div>
+      <div class="hs-cat-group">${w}</div>
       <div style="display:flex; flex-direction:column; gap:8px;">${p}</div>
-    `,e.querySelectorAll("[data-party-tab]").forEach($=>{$.addEventListener("click",()=>{te=$.dataset.partyTab==="lfg"?"lfg":"party",ge(e,a)})}),e.querySelectorAll("[data-lfg-filter]").forEach($=>{$.addEventListener("click",()=>{ae=$.dataset.lfgFilter??"all",ge(e,a)})}),e.querySelector("#lfg-post-form")?.addEventListener("submit",$=>{$.preventDefault();const H=e.querySelector("#lfg-activity-select"),g=e.querySelector("#lfg-min-level"),D=e.querySelector("#lfg-note-input"),X=H?.value??"pq",ie=Math.max(1,Math.min(60,Math.floor(Number(g?.value)||1))),de=D?.value.trim()??"";a.send({type:"party_set_lfg",lfg:{activity:X,minLevel:ie,note:de}})});const m=()=>a.send({type:"party_set_lfg",lfg:null});e.querySelector("#btn-lfg-unlist")?.addEventListener("click",m),e.querySelector("#btn-lfg-unlist-inline")?.addEventListener("click",m),e.querySelectorAll("[data-lfg-join]").forEach($=>{$.addEventListener("click",()=>a.send({type:"party_join",partyId:$.dataset.lfgJoin}))});return}const h=k?k.members.filter(t=>t.zoneId===l.zoneId).length:1,x=Te(h),C=[1,2,3,4].map(t=>{const v=Te(t),T=it(t),i=Math.round(T/t*100);return`
+    `,e.querySelectorAll("[data-party-tab]").forEach($=>{$.addEventListener("click",()=>{te=$.dataset.partyTab==="lfg"?"lfg":"party",ge(e,a)})}),e.querySelectorAll("[data-lfg-filter]").forEach($=>{$.addEventListener("click",()=>{ae=$.dataset.lfgFilter??"all",ge(e,a)})}),e.querySelector("#lfg-post-form")?.addEventListener("submit",$=>{$.preventDefault();const H=e.querySelector("#lfg-activity-select"),g=e.querySelector("#lfg-min-level"),D=e.querySelector("#lfg-note-input"),X=H?.value??"pq",ie=Math.max(1,Math.min(60,Math.floor(Number(g?.value)||1))),de=D?.value.trim()??"";a.send({type:"party_set_lfg",lfg:{activity:X,minLevel:ie,note:de}})});const m=()=>a.send({type:"party_set_lfg",lfg:null});e.querySelector("#btn-lfg-unlist")?.addEventListener("click",m),e.querySelector("#btn-lfg-unlist-inline")?.addEventListener("click",m),e.querySelectorAll("[data-lfg-join]").forEach($=>{$.addEventListener("click",()=>a.send({type:"party_join",partyId:$.dataset.lfgJoin}))});return}const h=k?k.members.filter(t=>t.zoneId===l.zoneId).length:1,x=we(h),C=[1,2,3,4].map(t=>{const v=we(t),w=it(t),i=Math.round(w/t*100);return`
         <div class="party-xp-tier${(k?h===t:t===1)?" is-active":""}">
           <span class="party-xp-size">${t}/${W}</span>
           <strong class="party-xp-bonus">${v===0?"Base":`+${v}% Pool`}</strong>
@@ -97,7 +97,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
           <span class="item-rarity-pill" style="color:var(--gold-bright);">${k.members.length} / ${W}</span>
         </div>
         <div class="social-roster-list">
-          ${k.members.map(t=>{const v=t.subClass?Z[t.subClass]?.name:null,T=Math.max(0,Math.min(100,Math.round(t.hp/Math.max(1,t.maxHp)*100))),i=t.zoneId===l.zoneId;return`
+          ${k.members.map(t=>{const v=t.subClass?Z[t.subClass]?.name:null,w=Math.max(0,Math.min(100,Math.round(t.hp/Math.max(1,t.maxHp)*100))),i=t.zoneId===l.zoneId;return`
                 <div class="social-roster-row">
                   <div class="social-roster-main">
                     <div class="social-roster-name">
@@ -107,7 +107,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
                       <span class="zone-sync-pill${i?" is-same":""}">${i?"In Zone":s(t.zoneId)}</span>
                     </div>
                     <div class="skill-xp-track" style="height:6px; margin-top:4px;">
-                      <div class="skill-xp-fill" style="width:${T}%; background:#4ade80;"></div>
+                      <div class="skill-xp-fill" style="width:${w}%; background:#4ade80;"></div>
                     </div>
                   </div>
                   ${L&&t.id!==l.id?`<div class="item-actions" style="margin:0;">
@@ -136,12 +136,12 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
                     <button type="button" class="btn-secondary btn-xs" data-join-party="${t.id}" ${t.members.length>=W?"disabled":""}>${t.members.length>=W?"Full":"Join"}</button>
                   </div>`).join("")}
               </div>`:'<div style="font-size:0.74rem; color:var(--ink-muted); margin-top:4px;">No open parties yet — create one, invite a friend, or enter a Party Quest solo!</div>'}
-      </div>`,d=!!(k&&L&&k.members.length>=2),c=l.highestRiftTier??0,I=Math.min(me,c+1),G=Ze.map(t=>{const v=t.tier>I,T=t.tier<=c,i=O[t.minRewardRarity];return`
-      <div class="pq-card rift-tier-card${v?" is-locked":T?" is-cleared":""}">
+      </div>`,d=!!(k&&L&&k.members.length>=2),c=l.highestRiftTier??0,I=Math.min(me,c+1),G=Ze.map(t=>{const v=t.tier>I,w=t.tier<=c,i=O[t.minRewardRarity];return`
+      <div class="pq-card rift-tier-card${v?" is-locked":w?" is-cleared":""}">
         <div class="pq-card-head">
           <strong>${s(t.name)}</strong>
-          <span class="item-rarity-pill" style="color:${T?"#6ee787":v?"#94a3b8":"#f59e0b"}">
-            ${T?"Cleared ✓":v?`Clear Tier ${t.tier-1}`:`Rec. Lv.${t.recommendedLevel}`}
+          <span class="item-rarity-pill" style="color:${w?"#6ee787":v?"#94a3b8":"#f59e0b"}">
+            ${w?"Cleared ✓":v?`Clear Tier ${t.tier-1}`:`Rec. Lv.${t.recommendedLevel}`}
           </span>
         </div>
         <div class="item-stats-line">
@@ -173,9 +173,9 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
                    ${v?`Requires Lv.${t.minLevel}`:k?"Launch PQ with Party":"Enter Instanced PQ"}
                  </button>`}
         </div>
-      </div>`}).join(""),f=et(l,"pq_token"),S=tt.map(t=>{const v=he[t.templateId];if(!v)return"";const T=v.defaultRarity??"epic",i=O[T],p=f>=t.tokenCost,m=v.kind==="equipment"&&v.slot&&v.baseStats?oe(l,v.baseStats,v.slot,!1):"";return`
+      </div>`}).join(""),f=et(l,"pq_token"),S=tt.map(t=>{const v=he[t.templateId];if(!v)return"";const w=v.defaultRarity??"epic",i=O[w],p=f>=t.tokenCost,m=v.kind==="equipment"&&v.slot&&v.baseStats?oe(l,v.baseStats,v.slot,!1):"";return`
       <div class="item-card item-card-with-sprite" style="border-color:${i.color}55;">
-        ${K(t.templateId,T,{compact:!0,viewerClassId:l.classId})}
+        ${K(t.templateId,w,{compact:!0,viewerClassId:l.classId})}
         <div class="item-card-content">
           <div class="item-card-top">
             <span class="item-name" style="color:${i.color}">${s(v.name)}</span>
@@ -193,9 +193,9 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
             </button>
           </div>
         </div>
-      </div>`}).join(""),b=l.bestTrialWave??0,A=l.arenaTokens??0,M=b>=we,z=(l.ownedMounts??[]).includes("arena_charger")||b>=xe,j=at.map(t=>`<span class="trial-mod-chip" style="border-color:${t.color}77; color:${t.color};" title="${s(t.desc)}">${s(t.name)}</span>`).join(""),U=st.map(t=>{const v=he[t.templateId];if(!v)return"";const T=v.defaultRarity??"rare",i=O[T],p=A>=t.tokenCost;return`
+      </div>`}).join(""),b=l.bestTrialWave??0,A=l.arenaTokens??0,M=b>=Te,z=(l.ownedMounts??[]).includes("arena_charger")||b>=xe,j=at.map(t=>`<span class="trial-mod-chip" style="border-color:${t.color}77; color:${t.color};" title="${s(t.desc)}">${s(t.name)}</span>`).join(""),U=st.map(t=>{const v=he[t.templateId];if(!v)return"";const w=v.defaultRarity??"rare",i=O[w],p=A>=t.tokenCost;return`
       <div class="item-card item-card-with-sprite" style="border-color:${i.color}55;">
-        ${K(t.templateId,T,{compact:!0,viewerClassId:l.classId})}
+        ${K(t.templateId,w,{compact:!0,viewerClassId:l.classId})}
         <div class="item-card-content">
           <div class="item-card-top">
             <span class="item-name" style="color:${i.color}">${s(v.name)}</span>
@@ -211,7 +211,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
       </div>`}).join(""),le=`
     <div class="pq-card trial-arena-card">
       <div class="pq-card-head">
-        <strong style="color:#fda4af;">${w("sword_cross","px-icon-sm")} Endless Trial Arena (Wave Challenge)</strong>
+        <strong style="color:#fda4af;">${T("sword_cross","px-icon-sm")} Endless Trial Arena (Wave Challenge)</strong>
         <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
           <span class="item-rarity-pill" style="color:#fda4af;">Tokens: <strong>${A}</strong></span>
           <span class="item-rarity-pill" style="color:#fde047;">Best Wave: <strong>${b}</strong></span>
@@ -222,17 +222,17 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
       </div>
       <div class="trial-milestones-row">
         <span class="trial-milestone-pill${M?" is-done":""}">
-          ${M?"✓":w("lock","px-icon-xs")} Wave ${we}: ${w("sword_cross","px-icon-xs")} Gladiator Damage Skin
+          ${M?"✓":T("lock","px-icon-xs")} Wave ${Te}: ${T("sword_cross","px-icon-xs")} Gladiator Damage Skin
         </span>
         <span class="trial-milestone-pill${z?" is-done":""}">
-          ${z?"✓":w("lock","px-icon-xs")} Wave ${xe}: ${w("horse","px-icon-xs")} Gilded Arena Charger
+          ${z?"✓":T("lock","px-icon-xs")} Wave ${xe}: ${T("horse","px-icon-xs")} Gilded Arena Charger
         </span>
       </div>
       <div class="trial-mod-list">${j}</div>
       <div class="item-actions" style="margin-top:8px;">
         ${d?`<button type="button" class="btn-primary" style="height:34px; padding:0 14px; font-size:0.78rem;" id="btn-rc-trial">✓ Ready Check &amp; Enter Trial</button>
-               <button type="button" class="btn-secondary btn-xs" id="btn-enter-trial">Launch Now</button>`:`<button type="button" class="btn-primary" style="height:34px; padding:0 14px; font-size:0.78rem;" id="btn-enter-trial">${w("sword_cross","px-icon-xs")} Enter Endless Trial Arena</button>`}
-        <button type="button" class="btn-secondary btn-xs" id="btn-trial-hiscores">${w("trophy","px-icon-xs")} Trials Hiscores</button>
+               <button type="button" class="btn-secondary btn-xs" id="btn-enter-trial">Launch Now</button>`:`<button type="button" class="btn-primary" style="height:34px; padding:0 14px; font-size:0.78rem;" id="btn-enter-trial">${T("sword_cross","px-icon-xs")} Enter Endless Trial Arena</button>`}
+        <button type="button" class="btn-secondary btn-xs" id="btn-trial-hiscores">${T("trophy","px-icon-xs")} Trials Hiscores</button>
       </div>
     </div>`;e.innerHTML=`
     ${u}
@@ -269,7 +269,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
       </div>
       <div class="shop-grid">${S}</div>
     </div>
-  `,e.querySelectorAll("[data-party-tab]").forEach(t=>{t.addEventListener("click",()=>{te=t.dataset.partyTab==="lfg"?"lfg":"party",ge(e,a)})}),e.querySelector("#btn-party-ready-check")?.addEventListener("click",()=>{a.send({type:"party_ready_check_start",activity:{kind:"general",label:"Party Ready Check"}})}),e.querySelector("#btn-rc-trial")?.addEventListener("click",()=>{a.send({type:"party_ready_check_start",activity:{kind:"trial",label:"Endless Trial Arena"}}),a.onClose()}),e.querySelector("#btn-enter-trial")?.addEventListener("click",()=>{a.send({type:"trial_enter"}),a.onClose()}),e.querySelector("#btn-trial-hiscores")?.addEventListener("click",()=>{a.onSetSkillsTab("hiscores"),a.onSelectHiscoresCategory("trials"),a.onOpenModal?.("skills")}),e.querySelectorAll("[data-trial-buy]").forEach(t=>{t.addEventListener("click",()=>{const v=t.dataset.trialBuy;v&&a.send({type:"trial_buy_reward",templateId:v})})}),e.querySelector("#btn-party-create")?.addEventListener("click",()=>a.send({type:"party_create"})),e.querySelector("#btn-party-leave")?.addEventListener("click",()=>a.send({type:"party_leave"})),e.querySelectorAll("[data-join-party]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_join",partyId:t.dataset.joinParty}))}),e.querySelectorAll("[data-accept-party]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_respond_invite",partyId:t.dataset.acceptParty,accept:!0}))}),e.querySelectorAll("[data-decline-party]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_respond_invite",partyId:t.dataset.declineParty,accept:!1}))}),e.querySelector("#party-invite-form")?.addEventListener("submit",t=>{t.preventDefault();const v=e.querySelector("#party-invite-input"),T=v?.value.trim()??"";T&&(a.send({type:"party_invite",targetName:T}),v&&(v.value=""))}),e.querySelectorAll("[data-quick-party-invite]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_invite",targetName:t.dataset.quickPartyInvite}))}),e.querySelectorAll("[data-party-promote]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_promote",memberId:t.dataset.partyPromote}))}),e.querySelectorAll("[data-party-kick]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_kick",memberId:t.dataset.partyKick}))}),e.querySelectorAll("[data-rc-rift]").forEach(t=>{t.addEventListener("click",()=>{const v=Number(t.dataset.rcRift||1),T=t.dataset.rcLabel||`Rift Tier ${v}`;a.send({type:"party_ready_check_start",activity:{kind:"rift",tier:v,label:T}}),a.onClose()})}),e.querySelectorAll("[data-enter-rift]").forEach(t=>{t.addEventListener("click",()=>{const v=Number(t.dataset.enterRift||1);a.send({type:"rift_enter",tier:v}),a.onClose()})}),e.querySelectorAll("[data-rc-pq]").forEach(t=>{t.addEventListener("click",()=>{const v=t.dataset.rcPq,T=t.dataset.rcLabel||"Party Quest";a.send({type:"party_ready_check_start",activity:{kind:"pq",pqId:v,label:T}}),a.onClose()})}),e.querySelectorAll("[data-enter-pq]").forEach(t=>{t.addEventListener("click",()=>{a.send({type:"pq_enter",pqId:t.dataset.enterPq}),a.onClose()})}),e.querySelectorAll("[data-pq-buy]").forEach(t=>{t.addEventListener("click",()=>{a.send({type:"pq_buy_reward",templateId:t.dataset.pqBuy})})})}function nt(e,a){const{player:l,guild:o,guildDirectory:P,pendingGuildInvites:R,nearbyPlayers:k,serverNow:L}=a;if(!o){const i=R.length>0?`
+  `,e.querySelectorAll("[data-party-tab]").forEach(t=>{t.addEventListener("click",()=>{te=t.dataset.partyTab==="lfg"?"lfg":"party",ge(e,a)})}),e.querySelector("#btn-party-ready-check")?.addEventListener("click",()=>{a.send({type:"party_ready_check_start",activity:{kind:"general",label:"Party Ready Check"}})}),e.querySelector("#btn-rc-trial")?.addEventListener("click",()=>{a.send({type:"party_ready_check_start",activity:{kind:"trial",label:"Endless Trial Arena"}}),a.onClose()}),e.querySelector("#btn-enter-trial")?.addEventListener("click",()=>{a.send({type:"trial_enter"}),a.onClose()}),e.querySelector("#btn-trial-hiscores")?.addEventListener("click",()=>{a.onSetSkillsTab("hiscores"),a.onSelectHiscoresCategory("trials"),a.onOpenModal?.("skills")}),e.querySelectorAll("[data-trial-buy]").forEach(t=>{t.addEventListener("click",()=>{const v=t.dataset.trialBuy;v&&a.send({type:"trial_buy_reward",templateId:v})})}),e.querySelector("#btn-party-create")?.addEventListener("click",()=>a.send({type:"party_create"})),e.querySelector("#btn-party-leave")?.addEventListener("click",()=>a.send({type:"party_leave"})),e.querySelectorAll("[data-join-party]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_join",partyId:t.dataset.joinParty}))}),e.querySelectorAll("[data-accept-party]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_respond_invite",partyId:t.dataset.acceptParty,accept:!0}))}),e.querySelectorAll("[data-decline-party]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_respond_invite",partyId:t.dataset.declineParty,accept:!1}))}),e.querySelector("#party-invite-form")?.addEventListener("submit",t=>{t.preventDefault();const v=e.querySelector("#party-invite-input"),w=v?.value.trim()??"";w&&(a.send({type:"party_invite",targetName:w}),v&&(v.value=""))}),e.querySelectorAll("[data-quick-party-invite]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_invite",targetName:t.dataset.quickPartyInvite}))}),e.querySelectorAll("[data-party-promote]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_promote",memberId:t.dataset.partyPromote}))}),e.querySelectorAll("[data-party-kick]").forEach(t=>{t.addEventListener("click",()=>a.send({type:"party_kick",memberId:t.dataset.partyKick}))}),e.querySelectorAll("[data-rc-rift]").forEach(t=>{t.addEventListener("click",()=>{const v=Number(t.dataset.rcRift||1),w=t.dataset.rcLabel||`Rift Tier ${v}`;a.send({type:"party_ready_check_start",activity:{kind:"rift",tier:v,label:w}}),a.onClose()})}),e.querySelectorAll("[data-enter-rift]").forEach(t=>{t.addEventListener("click",()=>{const v=Number(t.dataset.enterRift||1);a.send({type:"rift_enter",tier:v}),a.onClose()})}),e.querySelectorAll("[data-rc-pq]").forEach(t=>{t.addEventListener("click",()=>{const v=t.dataset.rcPq,w=t.dataset.rcLabel||"Party Quest";a.send({type:"party_ready_check_start",activity:{kind:"pq",pqId:v,label:w}}),a.onClose()})}),e.querySelectorAll("[data-enter-pq]").forEach(t=>{t.addEventListener("click",()=>{a.send({type:"pq_enter",pqId:t.dataset.enterPq}),a.onClose()})}),e.querySelectorAll("[data-pq-buy]").forEach(t=>{t.addEventListener("click",()=>{a.send({type:"pq_buy_reward",templateId:t.dataset.pqBuy})})})}function nt(e,a){const{player:l,guild:o,guildDirectory:P,pendingGuildInvites:R,nearbyPlayers:k,serverNow:L}=a;if(!o){const i=R.length>0?`
           <div class="pq-card" style="border-color:#f59e0b;">
             <div class="pq-card-head">
               <strong style="color:var(--gold-bright);">Pending Guild Invites (${R.length})</strong>
@@ -287,14 +287,14 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
                     </div>
                   </div>`).join("")}
             </div>
-          </div>`:"",p=je.map(g=>`<button type="button" class="guild-pick-btn${y.guildCreateEmblem===g.id?" active":""}" data-guild-emblem="${g.id}" title="${s(g.label)}">${w(ce(g.id),"px-icon-sm")}</button>`).join(""),m=Fe.map(g=>`<button type="button" class="guild-color-dot${y.guildCreateColor===g.hex?" active":""}" data-guild-color="${g.hex}" style="background:${g.hex};" title="${s(g.label)}" aria-label="${s(g.label)}"></button>`).join(""),$=pe.map(g=>`
+          </div>`:"",p=je.map(g=>`<button type="button" class="guild-pick-btn${y.guildCreateEmblem===g.id?" active":""}" data-guild-emblem="${g.id}" title="${s(g.label)}">${T(ce(g.id),"px-icon-sm")}</button>`).join(""),m=Fe.map(g=>`<button type="button" class="guild-color-dot${y.guildCreateColor===g.hex?" active":""}" data-guild-color="${g.hex}" style="background:${g.hex};" title="${s(g.label)}" aria-label="${s(g.label)}"></button>`).join(""),$=pe.map(g=>`
         <div class="guild-perk-pill">
           <span class="guild-perk-lv">Lv.${g.level}</span>
           <div>
             <strong>${s(g.name)}</strong>
             <span>${s(g.summary)}</span>
           </div>
-        </div>`).join(""),H=P.length>0?P.map(g=>{const D=w(ce(g.emblem),"px-icon-xs");return`
+        </div>`).join(""),H=P.length>0?P.map(g=>{const D=T(ce(g.emblem),"px-icon-xs");return`
                 <div class="social-row">
                   <div>
                     <strong style="color:${s(g.color)};">${D} [${s(g.tag)}] ${s(g.name)}</strong>
@@ -341,9 +341,9 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
         <h3 class="section-heading">Realm Guild Directory (${P.length})</h3>
         <div style="display:flex; flex-direction:column; gap:6px;">${H}</div>
       </div>
-    `,e.querySelectorAll("[data-accept-guild]").forEach(g=>{g.addEventListener("click",()=>a.send({type:"guild_respond_invite",guildId:g.dataset.acceptGuild,accept:!0}))}),e.querySelectorAll("[data-decline-guild]").forEach(g=>{g.addEventListener("click",()=>a.send({type:"guild_respond_invite",guildId:g.dataset.declineGuild,accept:!1}))}),e.querySelectorAll("[data-guild-emblem]").forEach(g=>{g.addEventListener("click",()=>{y.guildCreateEmblem=g.dataset.guildEmblem,e.querySelectorAll(".guild-pick-btn").forEach(D=>D.classList.remove("active")),g.classList.add("active")})}),e.querySelectorAll("[data-guild-color]").forEach(g=>{g.addEventListener("click",()=>{y.guildCreateColor=g.dataset.guildColor,e.querySelectorAll(".guild-color-dot").forEach(D=>D.classList.remove("active")),g.classList.add("active")})}),e.querySelector("#guild-create-form")?.addEventListener("submit",g=>{g.preventDefault();const D=e.querySelector("#guild-name-input")?.value.trim()??"",X=e.querySelector("#guild-tag-input")?.value.trim()??"";!D||!X||a.send({type:"guild_create",name:D,tag:X,emblem:y.guildCreateEmblem,color:y.guildCreateColor})});return}const B=w(ce(o.emblem),"px-icon-sm"),h=o.members.find(i=>i.id===l.id)?.rank??"member",x=h==="leader",C=h==="leader"||h==="officer",r=Math.max(0,Math.min(100,Math.round(o.xp/Math.max(1,o.xpToNext)*100))),q=o.lastRallyAt?Math.max(0,We-(L-o.lastRallyAt)):0,_=q<=0,E=10+o.level*2,N=Ue(o.level),n=pe.map(i=>{const p=o.level>=i.level;return`
+    `,e.querySelectorAll("[data-accept-guild]").forEach(g=>{g.addEventListener("click",()=>a.send({type:"guild_respond_invite",guildId:g.dataset.acceptGuild,accept:!0}))}),e.querySelectorAll("[data-decline-guild]").forEach(g=>{g.addEventListener("click",()=>a.send({type:"guild_respond_invite",guildId:g.dataset.declineGuild,accept:!1}))}),e.querySelectorAll("[data-guild-emblem]").forEach(g=>{g.addEventListener("click",()=>{y.guildCreateEmblem=g.dataset.guildEmblem,e.querySelectorAll(".guild-pick-btn").forEach(D=>D.classList.remove("active")),g.classList.add("active")})}),e.querySelectorAll("[data-guild-color]").forEach(g=>{g.addEventListener("click",()=>{y.guildCreateColor=g.dataset.guildColor,e.querySelectorAll(".guild-color-dot").forEach(D=>D.classList.remove("active")),g.classList.add("active")})}),e.querySelector("#guild-create-form")?.addEventListener("submit",g=>{g.preventDefault();const D=e.querySelector("#guild-name-input")?.value.trim()??"",X=e.querySelector("#guild-tag-input")?.value.trim()??"";!D||!X||a.send({type:"guild_create",name:D,tag:X,emblem:y.guildCreateEmblem,color:y.guildCreateColor})});return}const B=T(ce(o.emblem),"px-icon-sm"),h=o.members.find(i=>i.id===l.id)?.rank??"member",x=h==="leader",C=h==="leader"||h==="officer",r=Math.max(0,Math.min(100,Math.round(o.xp/Math.max(1,o.xpToNext)*100))),q=o.lastRallyAt?Math.max(0,We-(L-o.lastRallyAt)):0,_=q<=0,E=10+o.level*2,N=Ue(o.level),n=pe.map(i=>{const p=o.level>=i.level;return`
       <div class="guild-perk-pill${p?" is-unlocked":" is-locked"}" title="${s(`${i.name} (Guild Lv.${i.level}): ${i.summary}`)}">
-        <span class="guild-perk-lv">${p?w(qe(i.icon),"px-icon-xs"):`Lv.${i.level}`}</span>
+        <span class="guild-perk-lv">${p?T(qe(i.icon),"px-icon-xs"):`Lv.${i.level}`}</span>
         <div>
           <strong>${s(i.name)}</strong>
           <span>${s(i.summary)}</span>
@@ -351,7 +351,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
       </div>`}).join(""),d=o.bannerBuffReadyAt?Math.max(0,o.bannerBuffReadyAt-L):0,c=N.unlocksBanner&&C&&d<=0,I=o.milestones??{monstersSlain:0,resourcesGathered:0,questsCompleted:0,claimedIds:[]},G=Xe.map(i=>{const p=I[i.stat]??0,m=I.claimedIds.includes(i.id)||p>=i.goal,$=Math.min(100,Math.round(p/Math.max(1,i.goal)*100));return`
       <div class="guild-milestone-row${m?" is-done":""}">
         <div class="guild-milestone-head">
-          <span>${w(qe(i.icon),"px-icon-xs")} <strong>${s(i.label)}</strong></span>
+          <span>${T(qe(i.icon),"px-icon-xs")} <strong>${s(i.label)}</strong></span>
           <span style="color:${m?"#86efac":"var(--gold-bright)"};">${m?"✓ Claimed":`${Math.min(p,i.goal)}/${i.goal} (+${i.guildXpReward} GP)`}</span>
         </div>
         <div class="skill-xp-track" style="margin-top:3px;"><div class="skill-xp-fill" style="width:${$}%; background:${m?"#4ade80":s(o.color)};"></div></div>
@@ -384,7 +384,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
         Bounties${le>0?` <span class="tab-badge-gold">${le}</span>`:""}
       </button>
     </div>
-  `;let T="";if(y.guildTab==="vault"){const i=z.length===0?`<div class="social-empty">Guild Vault is empty. Tap any unlocked item from your Bag below to donate it to [${s(o.tag)}]!</div>`:`<div class="compact-icon-grid">
+  `;let w="";if(y.guildTab==="vault"){const i=z.length===0?`<div class="social-empty">Guild Vault is empty. Tap any unlocked item from your Bag below to donate it to [${s(o.tag)}]!</div>`:`<div class="compact-icon-grid">
             ${z.map(m=>{const $=O[m.rarity]??O.common;return`
                   <button type="button" class="compact-icon-tile" data-guild-bank-withdraw="${m.id}" style="border-color:${$.color};" ${C?"":"disabled"} title="${s(m.name)}${m.quantity>1?` ×${m.quantity}`:""}${C?" — Click to withdraw":" — Officers & Leader withdraw only"}">
                     <img src="${se(m.templateId)}" alt="" class="item-sprite-img" draggable="false" />
@@ -398,7 +398,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
                     ${m.upgradeLevel>0?`<span class="compact-tile-upg">+${m.upgradeLevel}</span>`:""}
                     ${m.quantity>1?`<span class="compact-tile-qty">×${m.quantity}</span>`:""}
                   </button>`}).join("")}
-          </div>`;T=`
+          </div>`;w=`
       <div class="pq-card" style="border-color:${s(o.color)}88;">
         <div class="pq-card-head">
           <strong>Private Guild Hall</strong>
@@ -409,16 +409,16 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
         </div>
         <div class="item-actions" style="margin-top:6px; flex-wrap:wrap;">
           ${b?`<button type="button" class="btn-primary btn-xs" id="btn-guild-brazier" ${M?"":"disabled"}>
-                   ${M?`${w("flame","px-icon-xs")} Light Hearth Brazier (+8% XP & +10 Stats)`:`Brazier Ready in ~${Math.ceil(A/6e4)}m`}
+                   ${M?`${T("flame","px-icon-xs")} Light Hearth Brazier (+8% XP & +10 Stats)`:`Brazier Ready in ~${Math.ceil(A/6e4)}m`}
                  </button>
-                 <button type="button" class="btn-secondary btn-xs" id="btn-guild-leave-hall">Return to Valenhold</button>`:`<button type="button" class="btn-primary btn-xs" id="btn-guild-enter-hall">${w("door_enter","px-icon-xs")} Enter Guild Hall</button>`}
+                 <button type="button" class="btn-secondary btn-xs" id="btn-guild-leave-hall">Return to Valenhold</button>`:`<button type="button" class="btn-primary btn-xs" id="btn-guild-enter-hall">${T("door_enter","px-icon-xs")} Enter Guild Hall</button>`}
         </div>
       </div>
 
       <div class="pq-card">
         <div class="pq-card-head">
           <strong>Guild Treasury</strong>
-          <span class="gold-pill">${w("coin","px-icon-xs")} ${j.toLocaleString()}g</span>
+          <span class="gold-pill">${T("coin","px-icon-xs")} ${j.toLocaleString()}g</span>
         </div>
         <div class="item-stats-line">Any member may donate gold; Officers &amp; Leader may withdraw treasury funds or construct Hall Upgrades.</div>
         <form id="guild-gold-form" class="social-inline-form" style="margin-top:6px;">
@@ -472,7 +472,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
                     </span>
                   </div>
                   <div class="skill-xp-track" style="margin-top:4px;"><div class="skill-xp-fill" style="width:${m}%; background:${p.claimed?"#4ade80":s(o.color)};"></div></div>
-                </div>`}).join("");T=`
+                </div>`}).join("");w=`
       <div>
         <h3 class="section-heading">Weekly Guild Bounties (${s(o.weeklyBounties?.weekKey??"This Week")})</h3>
         <div class="guild-milestones-list">${i}</div>
@@ -481,7 +481,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
         <h3 class="section-heading">Lifetime Cooperative Milestones</h3>
         <div class="guild-milestones-list">${G}</div>
       </div>
-    `}else T=`
+    `}else w=`
       <div>
         <h3 class="section-heading">Guild Perks (Active: ${N.activePerks.length}/${pe.length})</h3>
         <div class="guild-perks-grid">${n}</div>
@@ -533,14 +533,14 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
 
       <div class="item-actions" style="margin-top:8px; flex-wrap:wrap;">
         <button type="button" class="btn-primary btn-xs" id="btn-guild-rally" ${_?"":"disabled"}>
-          ${_?`${w("flag","px-icon-xs")} Rally Banner (+${E} ATK/MAG)`:`Rally (${Math.ceil(q/1e3)}s)`}
+          ${_?`${T("flag","px-icon-xs")} Rally Banner (+${E} ATK/MAG)`:`Rally (${Math.ceil(q/1e3)}s)`}
         </button>
         ${b?`<button type="button" class="btn-primary btn-xs" id="btn-guild-brazier-top" ${M?"":"disabled"}>
-                 ${M?`${w("flame","px-icon-xs")} Hearth Brazier`:`Brazier (${Math.ceil(A/6e4)}m)`}
+                 ${M?`${T("flame","px-icon-xs")} Hearth Brazier`:`Brazier (${Math.ceil(A/6e4)}m)`}
                </button>
-               <button type="button" class="btn-secondary btn-xs" id="btn-guild-leave-hall-top">Exit Hall</button>`:`<button type="button" class="btn-secondary btn-xs" id="btn-guild-enter-hall-top">${w("door_enter","px-icon-xs")} Guild Hall</button>`}
+               <button type="button" class="btn-secondary btn-xs" id="btn-guild-leave-hall-top">Exit Hall</button>`:`<button type="button" class="btn-secondary btn-xs" id="btn-guild-enter-hall-top">${T("door_enter","px-icon-xs")} Guild Hall</button>`}
         ${N.unlocksBanner&&C?`<button type="button" class="btn-primary btn-xs" id="btn-guild-sovereign-banner" ${c?"":"disabled"} title="Grant +10% All XP & +10% Gold to all online guildmates for 10m">
-                ${c?`${w("flag","px-icon-xs")} Sovereign Banner`:`Sovereign (${Math.ceil(d/6e4)}m)`}
+                ${c?`${T("flag","px-icon-xs")} Sovereign Banner`:`Sovereign (${Math.ceil(d/6e4)}m)`}
               </button>`:""}
         <button type="button" class="btn-secondary btn-xs" id="btn-open-guild-chat">Guild Chat</button>
         <button type="button" class="btn-danger btn-xs" id="btn-guild-leave">Leave Guild</button>
@@ -548,14 +548,14 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
     </div>
 
     ${v}
-    ${T}
+    ${w}
   `,e.querySelectorAll("[data-guild-tab]").forEach(i=>{i.addEventListener("click",()=>{y.guildTab=i.dataset.guildTab,nt(e,a)})}),e.querySelector("#btn-guild-rally")?.addEventListener("click",()=>a.send({type:"guild_rally"})),e.querySelector("#btn-guild-sovereign-banner")?.addEventListener("click",()=>a.send({type:"guild_activate_banner"})),e.querySelector("#btn-guild-enter-hall")?.addEventListener("click",()=>{a.send({type:"guild_enter_hall"}),a.onClose()}),e.querySelector("#btn-guild-enter-hall-top")?.addEventListener("click",()=>{a.send({type:"guild_enter_hall"}),a.onClose()}),e.querySelector("#btn-guild-leave-hall")?.addEventListener("click",()=>{a.send({type:"guild_leave_hall"}),a.onClose()}),e.querySelector("#btn-guild-leave-hall-top")?.addEventListener("click",()=>{a.send({type:"guild_leave_hall"}),a.onClose()}),e.querySelector("#btn-guild-brazier")?.addEventListener("click",()=>a.send({type:"guild_hall_brazier"})),e.querySelector("#btn-guild-brazier-top")?.addEventListener("click",()=>a.send({type:"guild_hall_brazier"})),e.querySelector("#btn-open-guild-chat")?.addEventListener("click",()=>a.onOpenModal?.("chat")),e.querySelector("#btn-guild-leave")?.addEventListener("click",()=>a.send({type:"guild_leave"})),e.querySelector("#btn-guild-gold-deposit")?.addEventListener("click",()=>{const i=Math.floor(Number(e.querySelector("#guild-gold-input")?.value));i>0&&a.send({type:"guild_gold_deposit",amount:i})}),e.querySelector("#btn-guild-gold-withdraw")?.addEventListener("click",()=>{const i=Math.floor(Number(e.querySelector("#guild-gold-input")?.value));i>0&&a.send({type:"guild_gold_withdraw",amount:i})}),e.querySelectorAll("[data-guild-hall-upgrade]").forEach(i=>{i.addEventListener("click",()=>{const p=i.dataset.guildHallUpgrade;p&&a.send({type:"guild_hall_upgrade",upgradeId:p})})}),e.querySelectorAll("[data-guild-bank-deposit]").forEach(i=>{i.addEventListener("click",()=>{const p=i.dataset.guildBankDeposit;p&&a.send({type:"guild_bank_deposit",itemId:p})})}),e.querySelectorAll("[data-guild-bank-withdraw]").forEach(i=>{i.addEventListener("click",()=>{const p=i.dataset.guildBankWithdraw;p&&a.send({type:"guild_bank_withdraw",itemId:p})})}),e.querySelectorAll("[data-guild-claim-weekly]").forEach(i=>{i.addEventListener("click",()=>{const p=i.dataset.guildClaimWeekly;p&&a.send({type:"guild_claim_weekly_bounty",bountyId:p})})}),e.querySelector("#guild-motd-form")?.addEventListener("submit",i=>{i.preventDefault();const p=e.querySelector("#guild-motd-input")?.value.trim()??"";p&&a.send({type:"guild_set_motd",motd:p})}),e.querySelector("#guild-invite-form")?.addEventListener("submit",i=>{i.preventDefault();const p=e.querySelector("#guild-invite-input"),m=p?.value.trim()??"";m&&(a.send({type:"guild_invite",targetName:m}),p&&(p.value=""))}),e.querySelectorAll("[data-quick-guild-invite]").forEach(i=>{i.addEventListener("click",()=>a.send({type:"guild_invite",targetName:i.dataset.quickGuildInvite}))}),e.querySelectorAll("[data-guild-rank]").forEach(i=>{i.addEventListener("click",()=>{const[p,m]=(i.dataset.guildRank??"").split(":");p&&(m==="officer"||m==="member")&&a.send({type:"guild_set_rank",memberId:p,rank:m})})}),e.querySelectorAll("[data-guild-kick]").forEach(i=>{i.addEventListener("click",()=>a.send({type:"guild_kick",memberId:i.dataset.guildKick}))})}function ye(e,a){const l=y.chatModalTab,o=`
     <div class="talents-tabs" role="tablist" style="margin-bottom:8px;">
       <button type="button" class="talents-tab-btn${l==="chat"?" active":""}" data-chat-modal-tab="chat" id="tab-chat-feed">
         Chat (${a.chatLog.length})
       </button>
       <button type="button" class="talents-tab-btn${l==="combat"?" active":""}" data-chat-modal-tab="combat" id="tab-chat-combat-log">
-        ${w("sword_cross","px-icon-xs")} Combat Log (${a.combatLog.length})
+        ${T("sword_cross","px-icon-xs")} Combat Log (${a.combatLog.length})
       </button>
     </div>
   `;if(l==="combat"){const u=y.combatLogFilter,h=u==="all"?a.combatLog:a.combatLog.filter(E=>E.category===u),x=E=>{const N=new Date(E),n=String(N.getHours()).padStart(2,"0"),d=String(N.getMinutes()).padStart(2,"0"),c=String(N.getSeconds()).padStart(2,"0");return`${n}:${d}:${c}`},C={outgoing:"OUT",incoming:"IN",loot:"LOOT",xp:"XP"},r=[{id:"all",label:"All"},{id:"outgoing",label:"Outgoing"},{id:"incoming",label:"Incoming"},{id:"loot",label:"Loot"},{id:"xp",label:"XP"}],q=h.length===0?'<div style="color:var(--ink-muted); padding:8px 0;">No combat events logged yet. Attack monsters, loot drops, or train skills to populate your Combat Log!</div>':h.slice(-80).map(E=>`
@@ -766,7 +766,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
          ${s(u.name)} (+${Math.round(u.speedBonus*100)}%)
        </span>`:"",r=l.guildTag?`<span class="inspect-guild-pill" style="border-color:${s(l.guildColor??"#f5c85c")}88; color:${s(l.guildColor??"#f5c85c")}">[${s(l.guildTag)}] ${s(l.guildName??"")}</span>`:"",q=a.player.zoneId==="valenhold"&&l.zoneId==="valenhold",_=l.titleLabel?`<span class="inspect-guild-pill" style="border-color:rgba(250,204,21,0.55); color:#fde68a;">«${s(l.titleLabel)}»</span>`:"",E=(a.player.blockedNames??[]).some(f=>f.toLowerCase()===l.name.toLowerCase()),N=R?"":`<div class="inspect-actions-bar">
          <button type="button" class="btn-primary btn-xs" id="btn-inspect-trade" ${L?"":'disabled title="Must be in the same zone to trade"'}>Trade</button>
-         <button type="button" class="btn-secondary btn-xs" id="btn-inspect-duel" ${q?'title="Challenge to a 1v1 Valenhold duel with selected rules"':'disabled title="Both heroes must be in Valenhold Haven to duel"'}>${w("sword_cross","px-icon-xs")} Duel</button>
+         <button type="button" class="btn-secondary btn-xs" id="btn-inspect-duel" ${q?'title="Challenge to a 1v1 Valenhold duel with selected rules"':'disabled title="Both heroes must be in Valenhold Haven to duel"'}>${T("sword_cross","px-icon-xs")} Duel</button>
          <button type="button" class="btn-secondary btn-xs" id="btn-inspect-whisper">Whisper</button>
          <button type="button" class="btn-secondary btn-xs" id="btn-inspect-friend">${k?"✓ Friend":"+ Friend"}</button>
          <button type="button" class="btn-secondary btn-xs" id="btn-inspect-party">Party Invite</button>
@@ -820,7 +820,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
             </span>
           </div>
           <div class="inspect-badges-row">
-            <span class="inspect-zone-pill">${w("pin","px-icon-xs")} ${s(l.zoneName)}</span>
+            <span class="inspect-zone-pill">${T("pin","px-icon-xs")} ${s(l.zoneName)}</span>
             ${_}
             ${r}
             ${x}
@@ -871,7 +871,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
           <strong class="equip-tip-title" style="color:var(--ink-muted)">${J[f]} — Empty</strong>
           <button type="button" class="compact-inspector-close" data-close-equip-inspect="1" aria-label="Close">✕</button>
         </div>
-        <div class="equip-tip-stats" style="color:var(--ink-muted)">No ${J[f].toLowerCase()} equipped.</div>`;ze("inspect",S,M,A,"vertical",z=>{z.querySelector("[data-close-equip-inspect]")?.addEventListener("click",()=>{V("inspect")})}),Oe(e,"inspect")};if(e.querySelectorAll("[data-inspect-target-slot]").forEach(f=>{f.addEventListener("click",S=>{S.stopPropagation();const b=f.dataset.inspectTargetSlot;if(b){if(y.inspectedTargetEquipSlot===b&&y.activeEquipTooltipOwner==="inspect"){V("inspect");return}e.querySelectorAll("[data-inspect-target-slot]").forEach(A=>{const M=A===f;A.classList.toggle("is-selected",M),A.style.borderColor=M?"#facc15":A.dataset.baseBorderColor??"#5a4a3a99"}),y.inspectedTargetEquipSlot=b,F(b,f)}})}),a.compactPhone&&y.inspectedTargetEquipSlot&&y.activeEquipTooltipOwner==="inspect"){const f=e.querySelector(`[data-inspect-target-slot="${y.inspectedTargetEquipSlot}"]`);f?F(y.inspectedTargetEquipSlot,f):V("inspect")}}function pt(e,a){const l=a.activeTrade;if(!l){e.innerHTML='<div class="social-empty">No active trade session right now. Tap a nearby hero or open Friends to send a Trade request!</div>';return}const{player:o,compactPhone:P}=a,R=l.self.locked&&l.partner.locked,k=new Set(l.self.items.map(r=>r.id)),L=R?l.self.confirmed?`<div class="trade-banner is-ready">✓ You confirmed! Waiting for <strong>${s(l.partner.name)}</strong> to Final Confirm…</div>`:`<div class="trade-banner is-ready">${w("lock","px-icon-xs")} Both offers locked! Verify items &amp; gold carefully, then tap <strong>Final Confirm Trade</strong>.</div>`:'<div class="trade-banner">Step 1: Add items or Gold below &amp; press <strong>Lock Offer</strong>. <span class="trade-safe-note">Any edit resets both locks.</span></div>',B=(r,q)=>q?'<span class="trade-state-pill is-confirmed">✓ Confirmed</span>':r?`<span class="trade-state-pill is-locked">${w("lock","px-icon-xs")} Locked</span>`:'<span class="trade-state-pill">Editing…</span>',u=l.self.items.length>0?l.self.items.map(r=>{const q=O[r.rarity];return`
+        <div class="equip-tip-stats" style="color:var(--ink-muted)">No ${J[f].toLowerCase()} equipped.</div>`;ze("inspect",S,M,A,"vertical",z=>{z.querySelector("[data-close-equip-inspect]")?.addEventListener("click",()=>{V("inspect")})}),Oe(e,"inspect")};if(e.querySelectorAll("[data-inspect-target-slot]").forEach(f=>{f.addEventListener("click",S=>{S.stopPropagation();const b=f.dataset.inspectTargetSlot;if(b){if(y.inspectedTargetEquipSlot===b&&y.activeEquipTooltipOwner==="inspect"){V("inspect");return}e.querySelectorAll("[data-inspect-target-slot]").forEach(A=>{const M=A===f;A.classList.toggle("is-selected",M),A.style.borderColor=M?"#facc15":A.dataset.baseBorderColor??"#5a4a3a99"}),y.inspectedTargetEquipSlot=b,F(b,f)}})}),a.compactPhone&&y.inspectedTargetEquipSlot&&y.activeEquipTooltipOwner==="inspect"){const f=e.querySelector(`[data-inspect-target-slot="${y.inspectedTargetEquipSlot}"]`);f?F(y.inspectedTargetEquipSlot,f):V("inspect")}}function pt(e,a){const l=a.activeTrade;if(!l){e.innerHTML='<div class="social-empty">No active trade session right now. Tap a nearby hero or open Friends to send a Trade request!</div>';return}const{player:o,compactPhone:P}=a,R=l.self.locked&&l.partner.locked,k=new Set(l.self.items.map(r=>r.id)),L=R?l.self.confirmed?`<div class="trade-banner is-ready">✓ You confirmed! Waiting for <strong>${s(l.partner.name)}</strong> to Final Confirm…</div>`:`<div class="trade-banner is-ready">${T("lock","px-icon-xs")} Both offers locked! Verify items &amp; gold carefully, then tap <strong>Final Confirm Trade</strong>.</div>`:'<div class="trade-banner">Step 1: Add items or Gold below &amp; press <strong>Lock Offer</strong>. <span class="trade-safe-note">Any edit resets both locks.</span></div>',B=(r,q)=>q?'<span class="trade-state-pill is-confirmed">✓ Confirmed</span>':r?`<span class="trade-state-pill is-locked">${T("lock","px-icon-xs")} Locked</span>`:'<span class="trade-state-pill">Editing…</span>',u=l.self.items.length>0?l.self.items.map(r=>{const q=O[r.rarity];return`
               <div class="trade-offer-item" style="border-color:${q.color}77">
                 ${K(r.templateId,r.rarity,{upgradeLevel:r.upgradeLevel,quantity:r.quantity,compact:!0,viewerClassId:o.classId})}
                 <div class="trade-offer-item-meta">
@@ -903,7 +903,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
               >
                 ${K(r.templateId,r.rarity,{upgradeLevel:r.upgradeLevel,quantity:r.quantity,compact:!0,viewerClassId:o.classId})}
                 ${q?'<span class="trade-tile-badge is-in">✓</span>':""}
-                ${_?`<span class="trade-tile-badge is-lock">${w("lock","px-icon-xs")}</span>`:""}
+                ${_?`<span class="trade-tile-badge is-lock">${T("lock","px-icon-xs")}</span>`:""}
               </button>`}).join(""):'<div class="trade-empty-slot">Your backpack is empty.</div>';e.innerHTML=`
     <div class="trade-panel${P?" is-compact":""}">
       ${L}
@@ -953,7 +953,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
       <div class="trade-bag-section">
         <div class="friends-section-head">
           <span class="friends-section-label">Tap Backpack Items to Offer (${o.inventory.length}/${lt})</span>
-          <span class="friends-tip">${w("lock","px-icon-xs")} Locked items stay protected</span>
+          <span class="friends-tip">${T("lock","px-icon-xs")} Locked items stay protected</span>
         </div>
         <div class="trade-bag-grid">${x}</div>
       </div>
@@ -961,7 +961,7 @@ import{p as w,o as ke,u as Ce,t as Pe,n as se,e as Ae,b as Me}from"./sprites-C_j
       <div class="trade-footer-actions">
         <button type="button" id="btn-trade-cancel" class="btn-danger btn-xs">Cancel Trade</button>
         <button type="button" id="btn-trade-lock" class="btn-secondary">
-          ${l.self.locked?`${w("unlock","px-icon-xs")} Unlock Offer`:`${w("lock","px-icon-xs")} Step 1: Lock Offer`}
+          ${l.self.locked?`${T("unlock","px-icon-xs")} Unlock Offer`:`${T("lock","px-icon-xs")} Step 1: Lock Offer`}
         </button>
         <button type="button" id="btn-trade-confirm" class="btn-primary${R?" is-ready-confirm":""}" ${!R||l.self.confirmed?"disabled":""}>
           ${l.self.confirmed?"✓ Confirmed (Waiting…)":"✓ Step 2: Final Confirm"}
