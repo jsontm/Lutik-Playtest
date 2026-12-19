@@ -24,14 +24,14 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <title>Lutik Playtest • Round 33</title>
-    <script type="module" crossorigin src="./assets/index-4QQb--FB.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/shared-Bx6qg435.js">
-    <link rel="modulepreload" crossorigin href="./assets/sprites-t0iQLOyS.js">
-    <link rel="modulepreload" crossorigin href="./assets/modals-COOX7Gmm.js">
+    <title>Lutik Playtest • Round 34</title>
+    <script type="module" crossorigin src="./assets/index-Bly53_k7.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/shared-CbTkBi93.js">
+    <link rel="modulepreload" crossorigin href="./assets/sprites-c3Ds_RKa.js">
+    <link rel="modulepreload" crossorigin href="./assets/modals-Vr7ErqWC.js">
     <link rel="modulepreload" crossorigin href="./assets/audio-BFQPrhiY.js">
-    <link rel="modulepreload" crossorigin href="./assets/renderer-HwtMiP05.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DYPkT2kU.css">
+    <link rel="modulepreload" crossorigin href="./assets/renderer-DJBG6h23.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CpN9Q9ZI.css">
   </head>
   <body>
     <div id="app">
@@ -721,30 +721,14 @@
         <!-- Toast Notifications -->
         <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
-        <!-- Interactive Fishing Reel-In Mini-Game Overlay -->
-        <section id="fishing-minigame" class="skilling-overlay fishing-overlay" aria-label="Fishing Mini-Game" hidden>
-          <div class="skilling-overlay-head">
-            <img id="fish-mg-icon" class="skilling-overlay-icon" src="" alt="" draggable="false" />
-            <div class="skilling-overlay-title-col">
-              <strong id="fish-mg-title">Shallow Pool</strong>
-              <span id="fish-mg-sub">Fishing Lv.1 • Pole T1</span>
-            </div>
-            <button id="btn-fish-tool-swap" class="fish-tool-swap-btn" type="button" title="Switch Fishing Tool" hidden>Swap Tool</button>
-            <button id="btn-fish-cancel" class="skilling-close-btn" type="button" aria-label="Stop Fishing">✕</button>
-          </div>
-          <div id="fish-mg-status" class="fish-mg-status waiting">Waiting for a bite...</div>
-          <div id="fish-mg-track" class="fish-mg-track" aria-label="Fishing Tension Gauge">
-            <div id="fish-mg-zone" class="fish-mg-zone"></div>
-            <div id="fish-mg-fish" class="fish-mg-fish" aria-hidden="true"><img class="px-icon px-icon-lg" data-px-icon="node_fish" alt="" draggable="false" /></div>
-          </div>
-          <div class="fish-mg-progress-wrap">
-            <div id="fish-mg-progress-fill" class="fish-mg-progress-fill"></div>
-          </div>
-          <div class="skilling-overlay-actions">
-            <button id="btn-fish-reel" class="btn-fish-reel" type="button">HOLD TO REEL</button>
-            <button id="btn-fish-recast" class="btn-primary btn-fish-recast" type="button" hidden>Cast Again</button>
-          </div>
-        </section>
+        <!-- Ultra-slim Floating Continuous Auto-Fishing Status Pill (no mini-game box!) -->
+        <div id="fishing-status-pill" class="fishing-status-pill" aria-label="Fishing Status" aria-live="polite" hidden>
+          <img id="fish-pill-icon" class="fish-pill-icon" src="" alt="" draggable="false" />
+          <span id="fish-pill-tool" class="fish-pill-tool">Rod</span>
+          <span id="fish-pill-text" class="fish-pill-text">Waiting for a bite...</span>
+          <span id="fish-pill-bag" class="fish-pill-bag">0/32</span>
+          <button id="btn-fish-stop" class="fish-pill-stop" type="button" aria-label="Stop Fishing">✕</button>
+        </div>
 
         <!-- Interactive Woodcutting Sweet-Spot Overlay -->
         <section id="woodcut-overlay" class="skilling-overlay woodcut-overlay" aria-label="Woodcutting" hidden>
