@@ -24,14 +24,14 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <title>Lutik Playtest • Round 38</title>
-    <script type="module" crossorigin src="./assets/index-BT4jVNZw.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/shared-DNvZmr7i.js">
-    <link rel="modulepreload" crossorigin href="./assets/sprites-CHNYs5yv.js">
-    <link rel="modulepreload" crossorigin href="./assets/modals-BbvpIXPx.js">
+    <title>Lutik Playtest • Round 39</title>
+    <script type="module" crossorigin src="./assets/index-LmRFreUl.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/shared-CM5LY-gc.js">
+    <link rel="modulepreload" crossorigin href="./assets/sprites-wPDA5jgg.js">
+    <link rel="modulepreload" crossorigin href="./assets/modals-Dg3fEw7v.js">
     <link rel="modulepreload" crossorigin href="./assets/audio-BFQPrhiY.js">
-    <link rel="modulepreload" crossorigin href="./assets/renderer-CGUmNSL6.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CpN9Q9ZI.css">
+    <link rel="modulepreload" crossorigin href="./assets/renderer-CIdskB6P.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Xi0pUpAC.css">
   </head>
   <body>
     <div id="app">
@@ -730,24 +730,14 @@
           <button id="btn-fish-stop" class="fish-pill-stop" type="button" aria-label="Stop Fishing">✕</button>
         </div>
 
-        <!-- Interactive Woodcutting Sweet-Spot Overlay -->
-        <section id="woodcut-overlay" class="skilling-overlay woodcut-overlay" aria-label="Woodcutting" hidden>
-          <div class="skilling-overlay-head">
-            <img id="wc-icon" class="skilling-overlay-icon" src="" alt="" draggable="false" />
-            <div class="skilling-overlay-title-col">
-              <strong id="wc-title">Chopping Oak Tree</strong>
-              <span id="wc-hp-text">Timber 3 / 3 • Axe T1</span>
-            </div>
-            <button id="btn-wc-cancel" class="skilling-close-btn" type="button" aria-label="Stop Chopping">✕</button>
-          </div>
-          <div class="wc-track" aria-label="Timber Sweet-Spot Meter">
-            <div class="wc-sweet-zone"></div>
-            <div id="wc-pointer" class="wc-pointer"></div>
-          </div>
-          <div class="skilling-overlay-actions">
-            <button id="btn-wc-strike" class="btn-wc-strike" type="button">CRIT CHOP (SPC)</button>
-          </div>
-        </section>
+        <!-- Ultra-slim Floating Woodcutting / Mining Status Pill (watch your hero chop/mine cleanly!) -->
+        <div id="woodcut-overlay" class="fishing-status-pill woodcut-status-pill" aria-label="Gathering Status" aria-live="polite" hidden>
+          <img id="wc-icon" class="fish-pill-icon" src="" alt="" draggable="false" />
+          <span id="wc-tool-badge" class="fish-pill-tool wc-pill-tool">Axe</span>
+          <span id="wc-title" class="fish-pill-text wc-pill-text">Chopping Oak Tree</span>
+          <span id="wc-hp-text" class="fish-pill-bag wc-pill-hp">3/3</span>
+          <button id="btn-wc-cancel" class="fish-pill-stop" type="button" aria-label="Stop Gathering">✕</button>
+        </div>
 
         <!-- Bottom-Right Radial Combat Cluster + Separate Side Consumable Slots -->
         <footer id="hud-bottom" class="hud-bottom">
