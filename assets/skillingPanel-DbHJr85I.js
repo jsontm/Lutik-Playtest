@@ -1,4 +1,4 @@
-import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v as Q,m as v,G as ut,A as Z,F as J,d as B,x as mt,y as vt,H as tt}from"./modals-D4Th4bt2.js";import{aB as D,bU as rt,bV as W,I as N,bW as bt,aC as P,R as j,bX as X,bY as K,bZ as et,x as gt,l as $t,V as kt,b_ as ft,b$ as U,c0 as st,c1 as ht,c2 as yt,c3 as xt,c4 as z,C as Ct,as as St,c5 as V,c6 as Y,c7 as F,c8 as Tt,c9 as lt,ca as at,M as it,cb as ot,bH as Lt,q as wt,ba as Et,cc as It,bL as qt,cd as Mt}from"./shared-Da-iZT0-.js";let Ot="all";function nt(p,g){const{player:s,skillsTab:y}=g,O=ft(s),L=U.filter(u=>s.claimedDiaries?.includes(u.id)).length,q=U.filter(u=>{const e=st(s,u);return e.allDone&&!e.claimed}).length,w=`
+import{n as _,p as M,u as dt,t as pt}from"./sprites-B3Ns3OWB.js";import{o as a,v as Q,m as v,G as ut,A as Z,F as J,d as B,x as mt,y as vt,H as tt}from"./modals-CE42lg_G.js";import{aF as D,bY as rt,bZ as W,I as N,b_ as bt,aG as P,R as j,b$ as X,c0 as K,c1 as et,z as gt,o as $t,Y as kt,c2 as ft,c3 as U,c4 as st,c5 as ht,c6 as yt,c7 as xt,c8 as z,C as St,aw as Ct,c9 as Y,ca as V,cb as F,cc as Tt,cd as lt,ce as at,M as it,cf as ot,bL as Lt,s as wt,be as Et,cg as It,bP as qt,ch as Mt}from"./shared-CsZRWC8E.js";let Ot="all";function nt(p,g){const{player:s,skillsTab:y}=g,O=ft(s),L=U.filter(u=>s.claimedDiaries?.includes(u.id)).length,q=U.filter(u=>{const e=st(s,u);return e.allDone&&!e.claimed}).length,w=`
     <div class="talents-tabs" role="tablist">
       <button type="button" role="tab" class="talents-tab-btn${y==="skills"?" active":""}" data-skills-tab="skills" id="tab-skills-main">
         Skills (12)
@@ -36,7 +36,7 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
           <div class="clog-source-list">
             ${l.sources.map(I=>`<span class="clog-source-chip">${a(I)}</span>`).join("")}
           </div>
-        </div>`;tt({owner:"skills",key:`clog:${t}`,anchorEl:r,html:k,borderColor:f.color,preferredSide:"right",wide:!0,ariaLabel:l.name,bindEvents:I=>{I.querySelector("[data-close-tt]")?.addEventListener("click",()=>{B("skills")})}})},m=v.collectionSearch.trim().toLowerCase(),T=v.collectionFilter,S=yt.map(t=>{const r=b.pct>=t.pct;return`
+        </div>`;tt({owner:"skills",key:`clog:${t}`,anchorEl:r,html:k,borderColor:f.color,preferredSide:"right",wide:!0,ariaLabel:l.name,bindEvents:I=>{I.querySelector("[data-close-tt]")?.addEventListener("click",()=>{B("skills")})}})},m=v.collectionSearch.trim().toLowerCase(),T=v.collectionFilter,C=yt.map(t=>{const r=b.pct>=t.pct;return`
         <span class="clog-milestone-chip${r?" is-reached":""}" title="${a(`${t.label}: +${Math.round(t.dropLuckBonus*100)}% Drop Luck, +${Math.round(t.goldBonus*100)}% Gold • Unlocks title "${t.titleReward}"`)}">
           ${r?"✓ ":""}${t.pct}% · +${Math.round(t.dropLuckBonus*100)}% Luck / +${Math.round(t.goldBonus*100)}% Gold
         </span>`}).join(""),d=xt.map(t=>{const r=t.templateIds.map(k=>i(k)),l=r.filter(k=>k.found).length,f=r.filter(k=>!(T==="found"&&!k.found||T==="missing"&&k.found||m&&!k.name.toLowerCase().includes(m)&&!t.name.toLowerCase().includes(m)));if(f.length===0)return"";const h=f.map(k=>{const I=j[k.rarity],E=v.activeEquipTooltipOwner==="skills"&&v.inspectedCollectionEntryId===k.id;return`
@@ -75,7 +75,7 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
         <div class="skill-xp-track" style="width:100%; margin:5px 0;">
           <div class="skill-xp-fill" style="width:${b.pct}%; background:linear-gradient(90deg,#f59e0b,#fde047);"></div>
         </div>
-        <div class="clog-milestones-row">${S}</div>
+        <div class="clog-milestones-row">${C}</div>
       </div>
       <div class="ge-toolbar" style="margin-bottom:8px;">
         <input id="collection-search-input" class="ge-search-input" type="search" placeholder="Search relics, pets, mounts..." value="${a(v.collectionSearch)}" />
@@ -124,7 +124,7 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
         <strong>Zone Achievement Diaries:</strong> Complete every regional task in a zone to unlock permanent account-wide perks and claim its exclusive <strong>Zone Diary Cape</strong>!
       </div>
       <div style="display:flex; flex-direction:column; gap:10px;">${u}</div>
-    `}else if(y==="hiscores"){const u=g.hiscoresCategory,e=z.find(d=>d.id===u)??z[0],n=z.filter(d=>d.group==="overview"),b=z.filter(d=>d.group==="skill"),i=g.hiscores&&g.hiscores.category===u?g.hiscores:null,$=n.map(d=>`<button type="button" class="hs-cat-pill${u===d.id?" active":""}" data-hs-cat="${d.id}" style="${u===d.id?`border-color:${d.accentColor}; color:${d.accentColor};`:""}">${a(d.shortLabel)}</button>`).join(""),m=b.map(d=>`<button type="button" class="hs-cat-pill${u===d.id?" active":""}" data-hs-cat="${d.id}" style="${u===d.id?`border-color:${d.accentColor}; color:${d.accentColor};`:""}">${a(d.shortLabel)}</button>`).join(""),T=d=>d===1?M("medal_gold","px-icon-sm"):d===2?M("medal_silver","px-icon-sm"):d===3?M("medal_bronze","px-icon-sm"):`#${d}`;let S=`<div class="hs-loading">Loading Realm Hiscores for ${a(e.label)}...</div>`;if(i){const d=i.selfEntry?`
+    `}else if(y==="hiscores"){const u=g.hiscoresCategory,e=z.find(d=>d.id===u)??z[0],n=z.filter(d=>d.group==="overview"),b=z.filter(d=>d.group==="skill"),i=g.hiscores&&g.hiscores.category===u?g.hiscores:null,$=n.map(d=>`<button type="button" class="hs-cat-pill${u===d.id?" active":""}" data-hs-cat="${d.id}" style="${u===d.id?`border-color:${d.accentColor}; color:${d.accentColor};`:""}">${a(d.shortLabel)}</button>`).join(""),m=b.map(d=>`<button type="button" class="hs-cat-pill${u===d.id?" active":""}" data-hs-cat="${d.id}" style="${u===d.id?`border-color:${d.accentColor}; color:${d.accentColor};`:""}">${a(d.shortLabel)}</button>`).join(""),T=d=>d===1?M("medal_gold","px-icon-sm"):d===2?M("medal_silver","px-icon-sm"):d===3?M("medal_bronze","px-icon-sm"):`#${d}`;let C=`<div class="hs-loading">Loading Realm Hiscores for ${a(e.label)}...</div>`;if(i){const d=i.selfEntry?`
           <div class="hs-self-banner">
             <div>
               <span style="color:var(--ink-muted); font-size:0.7rem;">Your Rank (${a(e.shortLabel)}):</span>
@@ -132,19 +132,19 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
               <span style="color:var(--ink-muted); font-size:0.72rem; margin-left:6px;">${a(i.selfEntry.detailText)}</span>
             </div>
             <span style="font-size:0.68rem; color:var(--ink-muted);">${i.totalTracked} ranked</span>
-          </div>`:`<div class="hs-self-banner"><span>${i.totalTracked} tracked in ${a(e.label)}</span></div>`,o=i.entries.length===0?'<p style="color:var(--ink-muted); font-size:0.78rem; margin:8px 0;">No entries ranked yet.</p>':i.entries.map(t=>{const r=u==="guilds"?!!(s.guildId&&t.id===s.guildId):t.id===s.id,l=t.classId?Ct[t.classId]:null,f=t.classId==="knight"?"#f5b041":t.classId==="wizard"?"#63b3ed":"#6ee787",h=u!=="guilds"&&t.guildTag?`<span class="hs-guild-tag" style="color:${t.guildColor??"#facc15"};">[${a(t.guildTag)}]</span> `:"";return`
+          </div>`:`<div class="hs-self-banner"><span>${i.totalTracked} tracked in ${a(e.label)}</span></div>`,o=i.entries.length===0?'<p style="color:var(--ink-muted); font-size:0.78rem; margin:8px 0;">No entries ranked yet.</p>':i.entries.map(t=>{const r=u==="guilds"?!!(s.guildId&&t.id===s.guildId):t.id===s.id,l=t.classId?St[t.classId]:null,f=t.classId==="knight"?"#f5b041":t.classId==="wizard"?"#63b3ed":"#6ee787",h=u!=="guilds"&&t.guildTag?`<span class="hs-guild-tag" style="color:${t.guildColor??"#facc15"};">[${a(t.guildTag)}]</span> `:"";return`
                   <div class="hs-row${r?" is-self":""}${t.rank<=3?` is-top-${t.rank}`:""}">
                     <span class="hs-rank">${T(t.rank)}</span>
                     <div class="hs-name-col">
                       <div class="hs-name-line">
                         <span class="hs-online-dot${t.online?" is-online":""}" title="${t.online?"Online":"Offline"}"></span>
                         ${h}<strong>${a(t.name)}</strong>
-                        ${l?`<span class="hs-class-chip" style="color:${t.jobTier===0?"#d6cbb5":f};">${a(St({classId:t.classId,jobTier:t.jobTier,subClass:t.subClass??null}))}</span>`:""}
+                        ${l?`<span class="hs-class-chip" style="color:${t.jobTier===0?"#d6cbb5":f};">${a(Ct({classId:t.classId,jobTier:t.jobTier,subClass:t.subClass??null}))}</span>`:""}
                       </div>
                       <div class="hs-detail">${a(t.detailText)}</div>
                     </div>
                     <span class="hs-score" style="color:${e.accentColor};">${t.primaryValue.toLocaleString()}</span>
-                  </div>`}).join("");S=`
+                  </div>`}).join("");C=`
         ${d}
         <div class="hs-list">${o}</div>
       `}p.innerHTML=`
@@ -158,33 +158,33 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
       </div>
       <div class="hs-cat-group">${$}</div>
       <div class="hs-cat-group hs-cat-skills">${m}</div>
-      ${S}
-    `}else{const u=V(s,"fishing_pole",s.skills.fishing.level),e=V(s,"axe",s.skills.woodcutting.level),n=V(s,"pickaxe",s.skills.mining.level),b=Y(s.inventory,"fishing_pole",s.skills.fishing.level),i=Y(s.inventory,"axe",s.skills.woodcutting.level),$=Y(s.inventory,"pickaxe",s.skills.mining.level),m=[{key:"fishing",name:"Fishing",icon:u?.item.templateId??b?.item.templateId??"wooden_fishing_pole",color:"#63d2ff",skill:s.skills.fishing,subtitle:u?`Equipped: ${u.item.name} (T${u.tier}) ✓`:b?`In Bag: ${b.item.name} — Equip in Weapon slot to fish!`:"No Fishing Pole — Equip one to fish",unlockNote:Object.values(lt).map(o=>`${o.name} (Lv.${o.reqLevel})`).join(" • ")},{key:"woodcutting",name:"Woodcutting",icon:e?.item.templateId??i?.item.templateId??"iron_hatchet",color:"#9ae66e",skill:s.skills.woodcutting,subtitle:e?`Equipped: ${e.item.name} (T${e.tier}) ✓`:i?`In Bag: ${i.item.name} — Equip in Weapon slot to chop!`:"No Axe — Equip one to chop timber",unlockNote:Object.values(at).map(o=>`${o.name} (Lv.${o.reqLevel})`).join(" • ")},{key:"cooking",name:"Cooking",icon:"starlight_salmon_stew",color:"#ffb84d",skill:s.skills.cooking,subtitle:"Cook raw fish + timber logs at any Campfire Hearth (0% burn at Starlight Cove!)",unlockNote:`${W.filter(o=>s.skills.cooking.level>=o.reqLevel).length} / ${W.length} recipes unlocked`},{key:"mining",name:"Mining",icon:n?.item.templateId??$?.item.templateId??"bronze_pickaxe",color:"#fb923c",skill:s.skills.mining,subtitle:n?`Equipped: ${n.item.name} (T${n.tier}) ✓`:$?`In Bag: ${$.item.name} — Equip in Weapon slot to mine!`:"No Pickaxe — Equip one to mine in Ironpeak Quarry",unlockNote:Object.values(it).map(o=>`${o.name} (Lv.${o.reqLevel})`).join(" • ")},{key:"smithing",name:"Smithing",icon:"mithril_bar",color:"#f472b6",skill:s.skills.smithing,subtitle:"Smelt mined ores & forge Mithril weapons, armor, Warding Charms & Scrolls at Ironpeak Anvil",unlockNote:`${F.filter(o=>s.skills.smithing.level>=o.reqLevel).length} / ${F.length} recipes unlocked`},{key:"herblore",name:"Herblore",icon:"elixir_scholar",color:"#4ade80",skill:s.skills.herblore??{level:1,xp:0,xpToNext:100},subtitle:"Forage wild herbs across all biomes & brew timed Combat/XP Elixirs at Alchemy Cauldrons",unlockNote:`${X.filter(o=>(s.skills.herblore?.level??1)>=o.reqLevel).length} / ${X.length} elixirs • ${Object.values(ot).map(o=>`${o.name.split(" ")[0]} Lv.${o.reqLevel}`).join(", ")}`},{key:"runecrafting",name:"Runecrafting",icon:"waystone_rune",color:"#a78bfa",skill:s.skills.runecrafting??{level:1,xp:0,xpToNext:100},subtitle:"Harvest Rune Essence Monoliths & attune Waystone, Combat & Aegis Ward Runes at Runic Altars",unlockNote:`${K.filter(o=>(s.skills.runecrafting?.level??1)>=o.reqLevel).length} / ${K.length} runes unlocked`},{key:"slayer",name:"Slayer",icon:"slayer_helm",color:"#f43f5e",skill:s.skills.slayer??{level:1,xp:0,xpToNext:100},subtitle:s.slayerTask?`Active Task: ${s.slayerTask.killed}/${s.slayerTask.required} ${s.slayerTask.monsterName} (${s.slayerTask.zoneName})`:`Speak to Vex the Slayer Master in Valenhold • ${s.slayerPoints??0} Slayer Pts`,unlockNote:`Streak: ${s.slayerStreak??0} • Completed: ${s.slayerCompletedTotal??0} • Unlocks: ${s.slayerUnlocks?.length??0}/${Tt.length}`}],T=[{key:"melee",name:"Melee",icon:"iron_runeblade",color:"#f5b041",skill:s.skills.melee},{key:"magic",name:"Magic",icon:"apprentice_staff",color:"#63b3ed",skill:s.skills.magic},{key:"distance",name:"Distance",icon:"ashwood_bow",color:"#6ee787",skill:s.skills.distance},{key:"defense",name:"Defense",icon:"oak_buckler",color:"#cbd5e1",skill:s.skills.defense}],S=[...m.map(o=>({...o,shortName:o.name==="Woodcutting"?"Woodcut":o.name==="Runecrafting"?"Runecraft":o.name})),...T.map(o=>({...o,shortName:o.name}))],d=(o,t)=>{const r=S.find(C=>C.key===o);if(!r)return;v.inspectedSkillKey=o;const l=Mt(o),f=r.skill.level,h=Math.min(100,Math.round(r.skill.xp/Math.max(1,r.skill.xpToNext)*100)),k=l.categories.some(C=>C.id===v.inspectedSkillGuideCategory)?Ot:"all";v.inspectedSkillGuideCategory=k;const I=l.entries,E=new Map(l.categories.map(C=>[C.id,C.label])),c=I.filter(C=>f>=C.level).length,x=l.categories.map(C=>{const A=C.id==="all"?l.entries.length:l.entries.filter(ct=>ct.category===C.id).length,H=k===C.id;return`
+      ${C}
+    `}else{const u=Y(s,"fishing_pole",s.skills.fishing.level),e=Y(s,"axe",s.skills.woodcutting.level),n=Y(s,"pickaxe",s.skills.mining.level),b=V(s.inventory,"fishing_pole",s.skills.fishing.level),i=V(s.inventory,"axe",s.skills.woodcutting.level),$=V(s.inventory,"pickaxe",s.skills.mining.level),m=[{key:"fishing",name:"Fishing",icon:u?.item.templateId??b?.item.templateId??"wooden_fishing_pole",color:"#63d2ff",skill:s.skills.fishing,subtitle:u?`Equipped: ${u.item.name} (T${u.tier}) ✓`:b?`In Bag: ${b.item.name} — Equip in Weapon slot to fish!`:"No Fishing Pole — Equip one to fish",unlockNote:Object.values(lt).map(o=>`${o.name} (Lv.${o.reqLevel})`).join(" • ")},{key:"woodcutting",name:"Woodcutting",icon:e?.item.templateId??i?.item.templateId??"iron_hatchet",color:"#9ae66e",skill:s.skills.woodcutting,subtitle:e?`Equipped: ${e.item.name} (T${e.tier}) ✓`:i?`In Bag: ${i.item.name} — Equip in Weapon slot to chop!`:"No Axe — Equip one to chop timber",unlockNote:Object.values(at).map(o=>`${o.name} (Lv.${o.reqLevel})`).join(" • ")},{key:"cooking",name:"Cooking",icon:"starlight_salmon_stew",color:"#ffb84d",skill:s.skills.cooking,subtitle:"Cook raw fish + timber logs at any Campfire Hearth (0% burn at Starlight Cove!)",unlockNote:`${W.filter(o=>s.skills.cooking.level>=o.reqLevel).length} / ${W.length} recipes unlocked`},{key:"mining",name:"Mining",icon:n?.item.templateId??$?.item.templateId??"bronze_pickaxe",color:"#fb923c",skill:s.skills.mining,subtitle:n?`Equipped: ${n.item.name} (T${n.tier}) ✓`:$?`In Bag: ${$.item.name} — Equip in Weapon slot to mine!`:"No Pickaxe — Equip one to mine in Ironpeak Quarry",unlockNote:Object.values(it).map(o=>`${o.name} (Lv.${o.reqLevel})`).join(" • ")},{key:"smithing",name:"Smithing",icon:"mithril_bar",color:"#f472b6",skill:s.skills.smithing,subtitle:"Smelt mined ores & forge Mithril weapons, armor, Warding Charms & Scrolls at Ironpeak Anvil",unlockNote:`${F.filter(o=>s.skills.smithing.level>=o.reqLevel).length} / ${F.length} recipes unlocked`},{key:"herblore",name:"Herblore",icon:"elixir_scholar",color:"#4ade80",skill:s.skills.herblore??{level:1,xp:0,xpToNext:100},subtitle:"Forage wild herbs across all biomes & brew timed Combat/XP Elixirs at Alchemy Cauldrons",unlockNote:`${X.filter(o=>(s.skills.herblore?.level??1)>=o.reqLevel).length} / ${X.length} elixirs • ${Object.values(ot).map(o=>`${o.name.split(" ")[0]} Lv.${o.reqLevel}`).join(", ")}`},{key:"runecrafting",name:"Runecrafting",icon:"waystone_rune",color:"#a78bfa",skill:s.skills.runecrafting??{level:1,xp:0,xpToNext:100},subtitle:"Harvest Rune Essence Monoliths & attune Waystone, Combat & Aegis Ward Runes at Runic Altars",unlockNote:`${K.filter(o=>(s.skills.runecrafting?.level??1)>=o.reqLevel).length} / ${K.length} runes unlocked`},{key:"slayer",name:"Slayer",icon:"slayer_helm",color:"#f43f5e",skill:s.skills.slayer??{level:1,xp:0,xpToNext:100},subtitle:s.slayerTask?`Active Task: ${s.slayerTask.killed}/${s.slayerTask.required} ${s.slayerTask.monsterName} (${s.slayerTask.zoneName})`:`Speak to Vex the Slayer Master in Valenhold • ${s.slayerPoints??0} Slayer Pts`,unlockNote:`Streak: ${s.slayerStreak??0} • Completed: ${s.slayerCompletedTotal??0} • Unlocks: ${s.slayerUnlocks?.length??0}/${Tt.length}`}],T=[{key:"melee",name:"Melee",icon:"iron_runeblade",color:"#f5b041",skill:s.skills.melee},{key:"magic",name:"Magic",icon:"apprentice_staff",color:"#63b3ed",skill:s.skills.magic},{key:"distance",name:"Distance",icon:"ashwood_bow",color:"#6ee787",skill:s.skills.distance},{key:"defense",name:"Defense",icon:"oak_buckler",color:"#cbd5e1",skill:s.skills.defense}],C=[...m.map(o=>({...o,shortName:o.name==="Woodcutting"?"Woodcut":o.name==="Runecrafting"?"Runecraft":o.name})),...T.map(o=>({...o,shortName:o.name}))],d=(o,t)=>{const r=C.find(S=>S.key===o);if(!r)return;v.inspectedSkillKey=o;const l=Mt(o),f=r.skill.level,h=Math.min(100,Math.round(r.skill.xp/Math.max(1,r.skill.xpToNext)*100)),k=l.categories.some(S=>S.id===v.inspectedSkillGuideCategory)?Ot:"all";v.inspectedSkillGuideCategory=k;const I=l.entries,E=new Map(l.categories.map(S=>[S.id,S.label])),c=I.filter(S=>f>=S.level).length,x=l.categories.map(S=>{const A=S.id==="all"?l.entries.length:l.entries.filter(ct=>ct.category===S.id).length,H=k===S.id;return`
             <button
               type="button"
               class="skill-guide-cat-btn${H?" active":""}"
-              data-skill-guide-cat="${a(C.id)}"
+              data-skill-guide-cat="${a(S.id)}"
               style="${H?`border-color:${l.color}; color:${l.color};`:""}"
             >
-              ${a(C.label)} <span class="skill-guide-cat-count">${A}</span>
-            </button>`}).join(""),R=I.map(C=>{const A=f>=C.level,H=E.get(C.category)??C.category;return`
+              ${a(S.label)} <span class="skill-guide-cat-count">${A}</span>
+            </button>`}).join(""),R=I.map(S=>{const A=f>=S.level,H=E.get(S.category)??S.category;return`
             <div class="skill-guide-row${A?" is-unlocked":" is-locked"}">
               <div class="skill-guide-lvl-col">
-                <span class="skill-guide-lvl-badge${A?" is-unlocked":""}">Lv.${C.level}</span>
+                <span class="skill-guide-lvl-badge${A?" is-unlocked":""}">Lv.${S.level}</span>
               </div>
               <div class="skill-guide-icon-box" style="border-color:${A?`${l.color}88`:"rgba(148,163,184,0.28)"};">
-                <img src="${_(C.iconTemplateId)}" alt="" class="item-sprite-img" draggable="false" />
+                <img src="${_(S.iconTemplateId)}" alt="" class="item-sprite-img" draggable="false" />
               </div>
               <div class="skill-guide-entry-body">
                 <div class="skill-guide-entry-head">
-                  <strong>${a(C.name)}</strong>
+                  <strong>${a(S.name)}</strong>
                   <span class="skill-guide-type-chip">${a(H)}</span>
                 </div>
-                <div class="skill-guide-entry-detail">${a(C.detail)}</div>
-                ${C.location?`<div class="skill-guide-entry-loc">${M("pin","px-icon-xs")} ${a(C.location)}</div>`:""}
+                <div class="skill-guide-entry-detail">${a(S.detail)}</div>
+                ${S.location?`<div class="skill-guide-entry-loc">${M("pin","px-icon-xs")} ${a(S.location)}</div>`:""}
               </div>
               <div class="skill-guide-state">
-                ${A?'<span class="skill-guide-check" title="Unlocked">✓</span>':`<span class="skill-guide-lock" title="Requires Lv.${C.level}">${M("lock","px-icon-xs")}</span>`}
+                ${A?'<span class="skill-guide-check" title="Unlocked">✓</span>':`<span class="skill-guide-lock" title="Requires Lv.${S.level}">${M("lock","px-icon-xs")}</span>`}
               </div>
             </div>`}).join(""),G=`
         <div class="skill-guide-tooltip-inner" id="skill-guide-panel" data-guide-skill="${a(o)}">
@@ -217,7 +217,7 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
             <span>Unlocked <strong>${c} / ${I.length}</strong> in ${a(E.get(k)??"All")}</span>
             <span>Level Unlock Table</span>
           </div>
-        </div>`;tt({owner:"skills",key:`skill:${o}`,anchorEl:t,html:G,borderColor:l.color,preferredSide:"right",wide:!0,ariaLabel:`${l.name} Skill Guide`,bindEvents:C=>{C.querySelector("[data-close-tt]")?.addEventListener("click",()=>{B("skills")}),C.querySelectorAll("[data-skill-guide-cat]").forEach(A=>{A.addEventListener("click",()=>{const H=A.dataset.skillGuideCat;H&&(v.inspectedSkillGuideCategory=H,d(o,t))})})}})};if(g.compactPhone){const o=S.map(t=>{const r=Math.min(100,Math.round(t.skill.xp/Math.max(1,t.skill.xpToNext)*100)),l=v.activeEquipTooltipOwner==="skills"&&v.inspectedSkillKey===t.key,f=`${t.color}66`;return`
+        </div>`;tt({owner:"skills",key:`skill:${o}`,anchorEl:t,html:G,borderColor:l.color,preferredSide:"right",wide:!0,ariaLabel:`${l.name} Skill Guide`,bindEvents:S=>{S.querySelector("[data-close-tt]")?.addEventListener("click",()=>{B("skills")}),S.querySelectorAll("[data-skill-guide-cat]").forEach(A=>{A.addEventListener("click",()=>{const H=A.dataset.skillGuideCat;H&&(v.inspectedSkillGuideCategory=H,d(o,t))})})}})};if(g.compactPhone){const o=C.map(t=>{const r=Math.min(100,Math.round(t.skill.xp/Math.max(1,t.skill.xpToNext)*100)),l=v.activeEquipTooltipOwner==="skills"&&v.inspectedSkillKey===t.key,f=`${t.color}66`;return`
             <button
               type="button"
               class="compact-skill-tile${l?" is-selected":""}"
@@ -283,18 +283,18 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
             ${T.map(t=>o(t.key,t.name,t.icon,t.color,t.skill)).join("")}
           </div>
         </div>
-      `}if(J(p,"skills"),p.querySelectorAll("[data-open-skill-guide]").forEach(o=>{o.addEventListener("click",()=>{const t=o.dataset.openSkillGuide;t&&(v.activeEquipTooltipOwner==="skills"&&v.activeEquipTooltipKey===`skill:${t}`?B("skills"):(v.inspectedSkillGuideCategory="all",d(t,o)))})}),v.activeEquipTooltipOwner==="skills"&&v.inspectedSkillKey){const o=p.querySelector(`[data-open-skill-guide="${v.inspectedSkillKey}"]`);o?d(v.inspectedSkillKey,o):B("skills")}}p.querySelectorAll("[data-skills-tab]").forEach(u=>{u.addEventListener("click",()=>{B("skills");const e=u.dataset.skillsTab;g.onSetSkillsTab(e)})}),p.querySelectorAll("[data-claim-diary]").forEach(u=>{u.addEventListener("click",()=>{g.send({type:"claim_diary",diaryId:u.dataset.claimDiary})})}),p.querySelectorAll("[data-hs-cat]").forEach(u=>{u.addEventListener("click",()=>{const e=u.dataset.hsCat;e&&g.onSelectHiscoresCategory(e)})}),p.querySelector("#btn-hs-refresh")?.addEventListener("click",()=>{g.send({type:"hiscores_query",category:g.hiscoresCategory})})}function _t(p,g){const{player:s}=g,y=s.skills.cooking,O=Math.min(100,Math.round(y.xp/Math.max(1,y.xpToNext)*100)),[L,q]=D(s),w=rt(s,"mirrorlake_fish_and_hearth"),u=s.zoneId==="starlight_cove",e=W.map(i=>{const $=N[i.outputTemplateId],m=$?.defaultRarity??"common",T=j[m],S=y.level>=i.reqLevel,d=bt(y.level,i.reqLevel,s.zoneId,w),o=Math.round(d*100);let t=999;const r=i.ingredients.map(E=>{const c=P(s,E.templateId);t=Math.min(t,Math.floor(c/E.quantity));const x=c>=E.quantity,R=N[E.templateId]?.name??E.templateId;return`
+      `}if(J(p,"skills"),p.querySelectorAll("[data-open-skill-guide]").forEach(o=>{o.addEventListener("click",()=>{const t=o.dataset.openSkillGuide;t&&(v.activeEquipTooltipOwner==="skills"&&v.activeEquipTooltipKey===`skill:${t}`?B("skills"):(v.inspectedSkillGuideCategory="all",d(t,o)))})}),v.activeEquipTooltipOwner==="skills"&&v.inspectedSkillKey){const o=p.querySelector(`[data-open-skill-guide="${v.inspectedSkillKey}"]`);o?d(v.inspectedSkillKey,o):B("skills")}}p.querySelectorAll("[data-skills-tab]").forEach(u=>{u.addEventListener("click",()=>{B("skills");const e=u.dataset.skillsTab;g.onSetSkillsTab(e)})}),p.querySelectorAll("[data-claim-diary]").forEach(u=>{u.addEventListener("click",()=>{g.send({type:"claim_diary",diaryId:u.dataset.claimDiary})})}),p.querySelectorAll("[data-hs-cat]").forEach(u=>{u.addEventListener("click",()=>{const e=u.dataset.hsCat;e&&g.onSelectHiscoresCategory(e)})}),p.querySelector("#btn-hs-refresh")?.addEventListener("click",()=>{g.send({type:"hiscores_query",category:g.hiscoresCategory})})}function _t(p,g){const{player:s}=g,y=s.skills.cooking,O=Math.min(100,Math.round(y.xp/Math.max(1,y.xpToNext)*100)),[L,q]=D(s),w=rt(s,"mirrorlake_fish_and_hearth"),u=s.zoneId==="starlight_cove",e=W.map(i=>{const $=N[i.outputTemplateId],m=$?.defaultRarity??"common",T=j[m],C=y.level>=i.reqLevel,d=bt(y.level,i.reqLevel,s.zoneId,w),o=Math.round(d*100);let t=999;const r=i.ingredients.map(E=>{const c=P(s,E.templateId);t=Math.min(t,Math.floor(c/E.quantity));const x=c>=E.quantity,R=N[E.templateId]?.name??E.templateId;return`
           <span class="cook-ing-chip${x?" ok":" missing"}">
             <img src="${_(E.templateId)}" alt="" class="cook-ing-icon" draggable="false" />
             ${a(R)} (${c}/${E.quantity})
-          </span>`}).join(""),l=P(s,i.outputTemplateId),f=S&&t>=1;if(v.craftingOnlyCraftable&&!f)return"";const h=L===i.outputTemplateId,k=q===i.outputTemplateId,I=S?o===0?'<span class="cook-burn-badge safe">0% Burn ✓</span>':`<span class="cook-burn-badge risk">${M("node_fire","px-icon-xs")} ${o}% Burn Risk</span>`:"";return`
-      <div class="item-card item-card-with-sprite${S?"":" cook-locked"}" style="border-color:${T.color}55">
+          </span>`}).join(""),l=P(s,i.outputTemplateId),f=C&&t>=1;if(v.craftingOnlyCraftable&&!f)return"";const h=L===i.outputTemplateId,k=q===i.outputTemplateId,I=C?o===0?'<span class="cook-burn-badge safe">0% Burn ✓</span>':`<span class="cook-burn-badge risk">${M("node_fire","px-icon-xs")} ${o}% Burn Risk</span>`:"";return`
+      <div class="item-card item-card-with-sprite${C?"":" cook-locked"}" style="border-color:${T.color}55">
         ${Q(i.outputTemplateId,m,{quantity:l>0?l:void 0})}
         <div class="item-card-content">
           <div class="item-card-top">
             <span class="item-name" style="color:${T.color}">${a($?.name??i.outputTemplateId)}</span>
-            <span class="item-rarity-pill" style="color:${S?"#ffb84d":"var(--ink-muted)"}">
-              ${S?`Cook Lv.${i.reqLevel} • +${i.xp} XP`:`Unlocks Cook Lv.${i.reqLevel}`}
+            <span class="item-rarity-pill" style="color:${C?"#ffb84d":"var(--ink-muted)"}">
+              ${C?`Cook Lv.${i.reqLevel} • +${i.xp} XP`:`Unlocks Cook Lv.${i.reqLevel}`}
             </span>
           </div>
           <div class="item-stats-line">${a(i.summary)} ${I}</div>
@@ -326,13 +326,13 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
       <button type="button" class="hs-cat-pill${v.craftingOnlyCraftable?" active":""}" id="btn-craftable-only">Craftable Only</button>
     </div>
     <div style="display:flex; flex-direction:column; gap:8px;">${n}</div>
-  `,p.querySelector("#btn-craftable-only")?.addEventListener("click",()=>{v.craftingOnlyCraftable=!v.craftingOnlyCraftable,_t(p,g)}),p.querySelectorAll("[data-cook]").forEach(i=>{i.addEventListener("click",()=>{const[$,m]=i.dataset.cook.split(":");g.send({type:"cook_recipe",recipeId:$,count:Number(m)||1})})}),p.querySelectorAll("[data-cook-bind]").forEach(i=>{i.addEventListener("click",()=>{const[$,m]=i.dataset.cookBind.split(":"),T=Number($),S=[...D(s)];(T===0||T===1)&&(S[T]=m,g.send({type:"set_quick_consumables",slots:S}))})})}function Nt(p,g){const{player:s}=g,y=s.skills.smithing,O=Math.min(100,Math.round(y.xp/Math.max(1,y.xpToNext)*100)),L=rt(s,"ironpeak_double_bars"),q=e=>{const n=N[e.outputTemplateId],b=n?.defaultRarity??"common",i=j[b],$=y.level>=e.reqLevel;let m=999;const T=e.ingredients.map(l=>{const f=P(s,l.templateId);m=Math.min(m,Math.floor(f/l.quantity));const h=f>=l.quantity,k=N[l.templateId]?.name??l.templateId;return`
+  `,p.querySelector("#btn-craftable-only")?.addEventListener("click",()=>{v.craftingOnlyCraftable=!v.craftingOnlyCraftable,_t(p,g)}),p.querySelectorAll("[data-cook]").forEach(i=>{i.addEventListener("click",()=>{const[$,m]=i.dataset.cook.split(":");g.send({type:"cook_recipe",recipeId:$,count:Number(m)||1})})}),p.querySelectorAll("[data-cook-bind]").forEach(i=>{i.addEventListener("click",()=>{const[$,m]=i.dataset.cookBind.split(":"),T=Number($),C=[...D(s)];(T===0||T===1)&&(C[T]=m,g.send({type:"set_quick_consumables",slots:C}))})})}function Nt(p,g){const{player:s}=g,y=s.skills.smithing,O=Math.min(100,Math.round(y.xp/Math.max(1,y.xpToNext)*100)),L=rt(s,"ironpeak_double_bars"),q=e=>{const n=N[e.outputTemplateId],b=n?.defaultRarity??"common",i=j[b],$=y.level>=e.reqLevel;let m=999;const T=e.ingredients.map(l=>{const f=P(s,l.templateId);m=Math.min(m,Math.floor(f/l.quantity));const h=f>=l.quantity,k=N[l.templateId]?.name??l.templateId;return`
           <span class="cook-ing-chip${h?" ok":" missing"}">
             <img src="${_(l.templateId)}" alt="" class="cook-ing-icon" draggable="false" />
             ${a(k)} (${f}/${l.quantity})
-          </span>`}).join(""),S=n?.stackable?P(s,e.outputTemplateId):s.inventory.filter(l=>l.templateId===e.outputTemplateId).length,d=$&&m>=1;if(v.craftingOnlyCraftable&&!d)return"";const o=e.category==="smelt"?"Smelt":"Forge",t=e.outputQuantity&&e.outputQuantity>1?` ×${e.outputQuantity}`:"",r=n?.stackable?20:5;return`
+          </span>`}).join(""),C=n?.stackable?P(s,e.outputTemplateId):s.inventory.filter(l=>l.templateId===e.outputTemplateId).length,d=$&&m>=1;if(v.craftingOnlyCraftable&&!d)return"";const o=e.category==="smelt"?"Smelt":"Forge",t=e.outputQuantity&&e.outputQuantity>1?` ×${e.outputQuantity}`:"",r=n?.stackable?20:5;return`
       <div class="item-card item-card-with-sprite${$?"":" cook-locked"}" style="border-color:${i.color}55">
-        ${Q(e.outputTemplateId,b,{quantity:S>0?S:void 0,viewerClassId:s.classId})}
+        ${Q(e.outputTemplateId,b,{quantity:C>0?C:void 0,viewerClassId:s.classId})}
         <div class="item-card-content">
           <div class="item-card-top">
             <span class="item-name" style="color:${i.color}">${a(n?.name??e.outputTemplateId)}${t}</span>
@@ -377,9 +377,9 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
           <span class="cook-ing-chip${f?" ok":" missing"}">
             <img src="${_(r.templateId)}" alt="" class="cook-ing-icon" draggable="false" />
             ${a(h)} (${l}/${r.quantity})
-          </span>`}).join(""),S=P(s,e.outputTemplateId),d=$&&m>=1;if(v.craftingOnlyCraftable&&!d)return"";const o=L===e.outputTemplateId,t=q===e.outputTemplateId;return`
+          </span>`}).join(""),C=P(s,e.outputTemplateId),d=$&&m>=1;if(v.craftingOnlyCraftable&&!d)return"";const o=L===e.outputTemplateId,t=q===e.outputTemplateId;return`
       <div class="item-card item-card-with-sprite${$?"":" cook-locked"}" style="border-color:${i.color}55">
-        ${Q(e.outputTemplateId,b,{quantity:S>0?S:void 0})}
+        ${Q(e.outputTemplateId,b,{quantity:C>0?C:void 0})}
         <div class="item-card-content">
           <div class="item-card-top">
             <span class="item-name" style="color:${i.color}">${a(n?.name??e.outputTemplateId)}</span>
@@ -393,7 +393,7 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
             <button type="button" class="btn-primary btn-xs" data-brew="${e.id}:1" ${d?"":"disabled"}>Brew 1</button>
             ${m>=5?`<button type="button" class="btn-secondary btn-xs" data-brew="${e.id}:5" ${d?"":"disabled"}>×5</button>`:""}
             ${m>1?`<button type="button" class="btn-secondary btn-xs" data-brew="${e.id}:${Math.min(20,m)}" ${d?"":"disabled"}>All (${Math.min(20,m)})</button>`:""}
-            ${S>0&&n?.kind==="consumable"?`<button type="button" class="btn-secondary btn-xs btn-bind-slot${o?" is-bound":""}" data-craft-bind="0:${e.outputTemplateId}">${o?"Slot Q ✓":"Bind Q"}</button>
+            ${C>0&&n?.kind==="consumable"?`<button type="button" class="btn-secondary btn-xs btn-bind-slot${o?" is-bound":""}" data-craft-bind="0:${e.outputTemplateId}">${o?"Slot Q ✓":"Bind Q"}</button>
                    <button type="button" class="btn-secondary btn-xs btn-bind-slot${t?" is-bound":""}" data-craft-bind="1:${e.outputTemplateId}">${t?"Slot E ✓":"Bind E"}</button>`:""}
           </div>
         </div>
@@ -419,9 +419,9 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
           <span class="cook-ing-chip${h?" ok":" missing"}">
             <img src="${_(l.templateId)}" alt="" class="cook-ing-icon" draggable="false" />
             ${a(k)} (${f}/${l.quantity})
-          </span>`}).join(""),S=P(s,e.outputTemplateId),d=$&&m>=1;if(v.craftingOnlyCraftable&&!d)return"";const o=e.outputQuantity&&e.outputQuantity>1?` ×${e.outputQuantity}`:"",t=L===e.outputTemplateId,r=q===e.outputTemplateId;return`
+          </span>`}).join(""),C=P(s,e.outputTemplateId),d=$&&m>=1;if(v.craftingOnlyCraftable&&!d)return"";const o=e.outputQuantity&&e.outputQuantity>1?` ×${e.outputQuantity}`:"",t=L===e.outputTemplateId,r=q===e.outputTemplateId;return`
       <div class="item-card item-card-with-sprite${$?"":" cook-locked"}" style="border-color:${i.color}55">
-        ${Q(e.outputTemplateId,b,{quantity:S>0?S:void 0})}
+        ${Q(e.outputTemplateId,b,{quantity:C>0?C:void 0})}
         <div class="item-card-content">
           <div class="item-card-top">
             <span class="item-name" style="color:${i.color}">${a(n?.name??e.outputTemplateId)}${o}</span>
@@ -435,7 +435,7 @@ import{n as _,p as M,u as dt,t as pt}from"./sprites-Fod8SWQl.js";import{o as a,v
             <button type="button" class="btn-primary btn-xs" data-craft-rune="${e.id}:1" ${d?"":"disabled"}>Attune 1</button>
             ${m>=5?`<button type="button" class="btn-secondary btn-xs" data-craft-rune="${e.id}:5" ${d?"":"disabled"}>×5</button>`:""}
             ${m>1?`<button type="button" class="btn-secondary btn-xs" data-craft-rune="${e.id}:${Math.min(20,m)}" ${d?"":"disabled"}>All (${Math.min(20,m)})</button>`:""}
-            ${S>0&&n?.kind==="consumable"?`<button type="button" class="btn-secondary btn-xs btn-bind-slot${t?" is-bound":""}" data-craft-bind="0:${e.outputTemplateId}">${t?"Slot Q ✓":"Bind Q"}</button>
+            ${C>0&&n?.kind==="consumable"?`<button type="button" class="btn-secondary btn-xs btn-bind-slot${t?" is-bound":""}" data-craft-bind="0:${e.outputTemplateId}">${t?"Slot Q ✓":"Bind Q"}</button>
                    <button type="button" class="btn-secondary btn-xs btn-bind-slot${r?" is-bound":""}" data-craft-bind="1:${e.outputTemplateId}">${r?"Slot E ✓":"Bind E"}</button>`:""}
           </div>
         </div>
