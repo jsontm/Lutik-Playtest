@@ -25,13 +25,13 @@
       rel="stylesheet"
     />
     <title>Lutik — Retro 2D MMORPG</title>
-    <script type="module" crossorigin src="./assets/index-BWdqK-ar.js"></script>
+    <script type="module" crossorigin src="./assets/index-CTFcSp6g.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/shared-CHeJfIfj.js">
     <link rel="modulepreload" crossorigin href="./assets/sprites-U2DURi__.js">
     <link rel="modulepreload" crossorigin href="./assets/modals-DfK5DB8T.js">
     <link rel="modulepreload" crossorigin href="./assets/audio-Cb5Ix3QI.js">
     <link rel="modulepreload" crossorigin href="./assets/renderer-2AWi4ICq.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-v6ypKZ17.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CQ3i0iUP.css">
   </head>
   <body>
     <div id="app">
@@ -498,7 +498,13 @@
                 <span class="pinned-quest-pin" aria-hidden="true"><img class="px-icon px-icon-sm" data-px-icon="pin" alt="" draggable="false" /></span>
                 <strong id="pinned-quest-title">Quest</strong>
               </span>
-              <span id="pinned-quest-obj" class="pinned-quest-obj">Objective</span>
+              <span class="pinned-quest-obj-row">
+                <span id="pinned-quest-obj" class="pinned-quest-obj">Objective</span>
+                <span id="pinned-quest-count" class="pinned-quest-count" hidden>0/0</span>
+              </span>
+              <span id="pinned-quest-progress" class="pinned-quest-progress" hidden>
+                <span id="pinned-quest-progress-fill" class="pinned-quest-progress-fill" style="width: 0%"></span>
+              </span>
             </button>
             <button id="btn-pinned-quest-unpin" class="pinned-quest-unpin" type="button" aria-label="Unpin Quest" title="Unpin Quest">✕</button>
           </div>
