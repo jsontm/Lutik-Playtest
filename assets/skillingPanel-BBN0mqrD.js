@@ -1,19 +1,19 @@
-import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v as X,m as b,G as gt,A as tt,F as et,d as H,x as kt,y as ft,H as st}from"./modals-BSQTgdBE.js";import{aZ as U,br as pt,cx as K,I as A,cy as lt,cz as ht,bI as P,R as G,cA as V,cB as Y,cC as ot,O as yt,u as St,a7 as xt,cD as Tt,cE as Q,cF as at,cG as Ct,cH as Lt,cI as wt,cJ as W,C as Et,aJ as It,cK as J,cL as z,cM as qt,F as it,cN as nt,M as rt,cO as ct,cP as B,cQ as j,b as Mt,ck as Nt,y as Ot,bN as _t,cR as Rt,co as At,cS as Bt,cT as Ht,cU as Pt,cV as Dt,c as jt}from"./shared-ClsjonEi.js";function dt(v,m){const{player:l,skillsTab:f}=m,_=Tt(l),w=Q.filter(k=>l.claimedDiaries?.includes(k.id)).length,L=Q.filter(k=>{const e=at(l,k);return e.allDone&&!e.claimed}).length,I=`
+import{t as R,u as _,I as bt,H as $t}from"./sprites-DNiP5yux.js";import{o as a,v as X,m as b,G as gt,A as tt,F as et,d as H,x as kt,y as ft,H as st}from"./modals-Bluinm3_.js";import{b7 as U,bA as pt,cG as K,I as A,cH as lt,cI as ht,bR as P,R as G,cJ as V,cK as Y,cL as ot,a6 as yt,N as St,aj as xt,cM as Tt,cN as Q,cO as at,cP as Ct,cQ as Lt,cR as wt,cS as W,$ as Et,aT as It,cT as J,cU as z,cV as qt,F as it,cW as nt,X as rt,cX as ct,cY as B,cZ as j,w as Mt,ct as Nt,Y as _t,bW as Ot,c_ as Rt,cx as At,c$ as Bt,d0 as Ht,d1 as Pt,d2 as Dt,x as jt}from"./shared-DJLYCHe0.js";function dt(v,m){const{player:l,skillsTab:f}=m,O=Tt(l),w=Q.filter(k=>l.claimedDiaries?.includes(k.id)).length,L=Q.filter(k=>{const e=at(l,k);return e.allDone&&!e.claimed}).length,I=`
     <div class="talents-tabs" role="tablist">
       <button type="button" role="tab" class="talents-tab-btn${f==="skills"?" active":""}" data-skills-tab="skills" id="tab-skills-main">
         Skills (12)
       </button>
       <button type="button" role="tab" class="talents-tab-btn${f==="collection"?" active":""}" data-skills-tab="collection" id="tab-skills-collection">
-        C-Log (${_.discovered}/${_.total})
+        C-Log (${O.discovered}/${O.total})
       </button>
       <button type="button" role="tab" class="talents-tab-btn${f==="diaries"?" active":""}" data-skills-tab="diaries" id="tab-skills-diaries">
         Diaries (${w}/${Q.length})${L>0?` <span class="tab-badge-gold">${L}!</span>`:""}
       </button>
       <button type="button" role="tab" class="talents-tab-btn${f==="hiscores"?" active":""}" data-skills-tab="hiscores" id="tab-skills-hiscores">
-        ${O("trophy","px-icon-xs")} Hiscores
+        ${_("trophy","px-icon-xs")} Hiscores
       </button>
     </div>
-  `;if(f==="collection"){const k=l.collectionLog??{},e=new Set(l.ownedPets??[]),c=new Set(l.ownedMounts??[]),i=Ct(l),$=t=>{if(t.startsWith("pet:")){const p=t.slice(4),y=Nt[p],u=e.has(p)||(k[t]??0)>0,q=u?Math.max(1,k[t]??1):0;return{id:t,name:y?.name??p,rarity:y?.rarity??"rare",spriteUrl:y?bt(y.id):R("starlight_stone"),found:u,count:q,kindLabel:"Follower Pet",statsLine:y?`${y.tagline} • ${y.perk.summary}`:"",sources:y?[y.adoptCostGold?`Pet Sanctuary (${y.adoptCostGold}g)`:y.sourceLabel]:["Pet Sanctuary"]}}if(t.startsWith("mount:")){const p=t.slice(6),y=Ot[p],u=c.has(p)||(k[t]??0)>0,q=u?Math.max(1,k[t]??1):0;return{id:t,name:y?.name??p,rarity:y?.rarity??"rare",spriteUrl:y?$t(y.id):R("starlight_stone"),found:u,count:q,kindLabel:"Mount",statsLine:y?`+${Math.round(y.speedBonus*100)}% Move Speed • ${y.tagline}`:"",sources:y?[y.adoptCostGold?`Royal Stables (${y.adoptCostGold}g)`:y.sourceLabel]:["Royal Stables"]}}const r=A[t],d=k[t]??0,h=d>0,S=[];for(const p of Object.values(_t)){if(p.isTrainingDummy)continue;const y=p.drops.find(u=>u.templateId===t);y&&S.push(`${p.name} (Lv.${p.level} • ${Math.round(y.chance*100)}%)`)}for(const p of z)p.outputTemplateId===t&&S.push(`Smithing Lv.${p.reqLevel}`);for(const p of K)p.outputTemplateId===t&&S.push(`Cooking Lv.${p.reqLevel}`);for(const p of V)p.outputTemplateId===t&&S.push(`Herblore Lv.${p.reqLevel}`);for(const p of Y)p.outputTemplateId===t&&S.push(`Runecrafting Lv.${p.reqLevel}`);for(const p of Object.values(it))p.catches.some(y=>y.templateId===t)&&S.push(`Fishing: ${p.name} (Lv.${p.reqLevel})`);for(const p of Object.values(nt))p.logTemplateId===t&&S.push(`Woodcutting: ${p.name} (Lv.${p.reqLevel})`);for(const p of Object.values(rt))p.oreTemplateId===t&&S.push(`Mining: ${p.name} (Lv.${p.reqLevel})`);for(const p of Object.values(ct))p.herbTemplateId===t&&S.push(`Herblore: ${p.name} (Lv.${p.reqLevel})`);const g=Rt.find(p=>p.templateId===t);g&&S.push(`Slayer Shop (${g.pointCost} pts)`);const E=At.find(p=>p.templateId===t);E&&S.push(`Dungeon PQ Shop (${E.tokenCost} tokens)`);const M=Q.find(p=>p.rewardCapeTemplateId===t);return M&&S.push(`${M.name} Reward`),{id:t,name:r?.name??t,rarity:r?.defaultRarity??"common",spriteUrl:R(t),found:h,count:d,kindLabel:r?.kind==="equipment"&&r.slot?kt[r.slot]:r?.kind??"Item",statsLine:r?.baseStats?ft(r.baseStats):r?.description??"",sources:S.length>0?S.slice(0,6):["Special drop, Rift chest, or Quest reward"]}},x=(t,r)=>{const d=$(t);b.inspectedCollectionEntryId=t;const h=G[d.rarity],S=!t.startsWith("pet:")&&!t.startsWith("mount:")?A[t]:void 0,g=`
+  `;if(f==="collection"){const k=l.collectionLog??{},e=new Set(l.ownedPets??[]),c=new Set(l.ownedMounts??[]),i=Ct(l),$=t=>{if(t.startsWith("pet:")){const p=t.slice(4),y=Nt[p],u=e.has(p)||(k[t]??0)>0,q=u?Math.max(1,k[t]??1):0;return{id:t,name:y?.name??p,rarity:y?.rarity??"rare",spriteUrl:y?bt(y.id):R("starlight_stone"),found:u,count:q,kindLabel:"Follower Pet",statsLine:y?`${y.tagline} • ${y.perk.summary}`:"",sources:y?[y.adoptCostGold?`Pet Sanctuary (${y.adoptCostGold}g)`:y.sourceLabel]:["Pet Sanctuary"]}}if(t.startsWith("mount:")){const p=t.slice(6),y=_t[p],u=c.has(p)||(k[t]??0)>0,q=u?Math.max(1,k[t]??1):0;return{id:t,name:y?.name??p,rarity:y?.rarity??"rare",spriteUrl:y?$t(y.id):R("starlight_stone"),found:u,count:q,kindLabel:"Mount",statsLine:y?`+${Math.round(y.speedBonus*100)}% Move Speed • ${y.tagline}`:"",sources:y?[y.adoptCostGold?`Royal Stables (${y.adoptCostGold}g)`:y.sourceLabel]:["Royal Stables"]}}const r=A[t],d=k[t]??0,h=d>0,S=[];for(const p of Object.values(Ot)){if(p.isTrainingDummy)continue;const y=p.drops.find(u=>u.templateId===t);y&&S.push(`${p.name} (Lv.${p.level} • ${Math.round(y.chance*100)}%)`)}for(const p of z)p.outputTemplateId===t&&S.push(`Smithing Lv.${p.reqLevel}`);for(const p of K)p.outputTemplateId===t&&S.push(`Cooking Lv.${p.reqLevel}`);for(const p of V)p.outputTemplateId===t&&S.push(`Herblore Lv.${p.reqLevel}`);for(const p of Y)p.outputTemplateId===t&&S.push(`Runecrafting Lv.${p.reqLevel}`);for(const p of Object.values(it))p.catches.some(y=>y.templateId===t)&&S.push(`Fishing: ${p.name} (Lv.${p.reqLevel})`);for(const p of Object.values(nt))p.logTemplateId===t&&S.push(`Woodcutting: ${p.name} (Lv.${p.reqLevel})`);for(const p of Object.values(rt))p.oreTemplateId===t&&S.push(`Mining: ${p.name} (Lv.${p.reqLevel})`);for(const p of Object.values(ct))p.herbTemplateId===t&&S.push(`Herblore: ${p.name} (Lv.${p.reqLevel})`);const g=Rt.find(p=>p.templateId===t);g&&S.push(`Slayer Shop (${g.pointCost} pts)`);const E=At.find(p=>p.templateId===t);E&&S.push(`Dungeon PQ Shop (${E.tokenCost} tokens)`);const M=Q.find(p=>p.rewardCapeTemplateId===t);return M&&S.push(`${M.name} Reward`),{id:t,name:r?.name??t,rarity:r?.defaultRarity??"common",spriteUrl:R(t),found:h,count:d,kindLabel:r?.kind==="equipment"&&r.slot?kt[r.slot]:r?.kind??"Item",statsLine:r?.baseStats?ft(r.baseStats):r?.description??"",sources:S.length>0?S.slice(0,6):["Special drop, Rift chest, or Quest reward"]}},x=(t,r)=>{const d=$(t);b.inspectedCollectionEntryId=t;const h=G[d.rarity],S=!t.startsWith("pet:")&&!t.startsWith("mount:")?A[t]:void 0,g=`
         <div class="equip-tooltip-head">
           <div class="clog-tt-icon" style="border-color:${h.color}88;">
             <img src="${d.spriteUrl}" alt="" draggable="false" />
@@ -124,7 +124,7 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
         <strong>Zone Achievement Diaries:</strong> Complete every regional task in a zone to unlock permanent account-wide perks and claim its exclusive <strong>Zone Diary Cape</strong>!
       </div>
       <div style="display:flex; flex-direction:column; gap:10px;">${k}</div>
-    `}else if(f==="hiscores"){const k=m.hiscoresCategory,e=W.find(s=>s.id===k)??W[0],c=W.filter(s=>s.group==="overview"),i=W.filter(s=>s.group==="skill"),$=m.hiscores&&m.hiscores.category===k?m.hiscores:null,x=c.map(s=>`<button type="button" class="hs-cat-pill${k===s.id?" active":""}" data-hs-cat="${s.id}" style="${k===s.id?`border-color:${s.accentColor}; color:${s.accentColor};`:""}">${a(s.shortLabel)}</button>`).join(""),n=i.map(s=>`<button type="button" class="hs-cat-pill${k===s.id?" active":""}" data-hs-cat="${s.id}" style="${k===s.id?`border-color:${s.accentColor}; color:${s.accentColor};`:""}">${a(s.shortLabel)}</button>`).join(""),C=s=>s===1?O("medal_gold","px-icon-sm"):s===2?O("medal_silver","px-icon-sm"):s===3?O("medal_bronze","px-icon-sm"):`#${s}`;let o=`<div class="hs-loading">Loading Realm Hiscores for ${a(e.label)}...</div>`;if($){const s=$.selfEntry?`
+    `}else if(f==="hiscores"){const k=m.hiscoresCategory,e=W.find(s=>s.id===k)??W[0],c=W.filter(s=>s.group==="overview"),i=W.filter(s=>s.group==="skill"),$=m.hiscores&&m.hiscores.category===k?m.hiscores:null,x=c.map(s=>`<button type="button" class="hs-cat-pill${k===s.id?" active":""}" data-hs-cat="${s.id}" style="${k===s.id?`border-color:${s.accentColor}; color:${s.accentColor};`:""}">${a(s.shortLabel)}</button>`).join(""),n=i.map(s=>`<button type="button" class="hs-cat-pill${k===s.id?" active":""}" data-hs-cat="${s.id}" style="${k===s.id?`border-color:${s.accentColor}; color:${s.accentColor};`:""}">${a(s.shortLabel)}</button>`).join(""),C=s=>s===1?_("medal_gold","px-icon-sm"):s===2?_("medal_silver","px-icon-sm"):s===3?_("medal_bronze","px-icon-sm"):`#${s}`;let o=`<div class="hs-loading">Loading Realm Hiscores for ${a(e.label)}...</div>`;if($){const s=$.selfEntry?`
           <div class="hs-self-banner">
             <div>
               <span style="color:var(--ink-muted); font-size:0.7rem;">Your Rank (${a(e.shortLabel)}):</span>
@@ -151,7 +151,7 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
       ${I}
       <div class="hs-header-bar">
         <div>
-          <strong style="color:${e.accentColor}; font-size:0.86rem;">${O("trophy","px-icon-sm")} ${a(e.label)}</strong>
+          <strong style="color:${e.accentColor}; font-size:0.86rem;">${_("trophy","px-icon-sm")} ${a(e.label)}</strong>
           <div style="font-size:0.68rem; color:var(--ink-muted);">Live rankings across all online &amp; saved Lutik heroes</div>
         </div>
         <button type="button" class="btn-secondary btn-xs" id="btn-hs-refresh">Refresh</button>
@@ -183,10 +183,10 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
                   <span class="skill-guide-type-chip">${a(N)}</span>
                 </div>
                 <div class="skill-guide-entry-detail">${a(u.detail)}</div>
-                ${u.location?`<div class="skill-guide-entry-loc">${O("pin","px-icon-xs")} ${a(u.location)}</div>`:""}
+                ${u.location?`<div class="skill-guide-entry-loc">${_("pin","px-icon-xs")} ${a(u.location)}</div>`:""}
               </div>
               <div class="skill-guide-state">
-                ${q?'<span class="skill-guide-check" title="Unlocked">✓</span>':`<span class="skill-guide-lock" title="Requires Lv.${u.level}">${O("lock","px-icon-xs")}</span>`}
+                ${q?'<span class="skill-guide-check" title="Unlocked">✓</span>':`<span class="skill-guide-lock" title="Requires Lv.${u.level}">${_("lock","px-icon-xs")}</span>`}
               </div>
             </div>`}).join(""),y=`
         <div class="skill-guide-tooltip-inner" id="skill-guide-panel" data-guide-skill="${a(o)}">
@@ -286,11 +286,11 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
             ${x.map(s=>o(s.key,s.name,s.icon,s.color,s.skill)).join("")}
           </div>
         </div>
-      `}if(et(v,"skills"),v.querySelectorAll("[data-open-skill-guide]").forEach(o=>{o.addEventListener("click",()=>{const s=o.dataset.openSkillGuide;s&&(b.activeEquipTooltipOwner==="skills"&&b.activeEquipTooltipKey===`skill:${s}`?H("skills"):(b.inspectedSkillGuideCategory="all",C(s,o)))})}),b.activeEquipTooltipOwner==="skills"&&b.inspectedSkillKey){const o=v.querySelector(`[data-open-skill-guide="${b.inspectedSkillKey}"]`);o?C(b.inspectedSkillKey,o):H("skills")}}v.querySelectorAll("[data-skills-tab]").forEach(k=>{k.addEventListener("click",()=>{H("skills");const e=k.dataset.skillsTab;m.onSetSkillsTab(e)})}),v.querySelectorAll("[data-claim-diary]").forEach(k=>{k.addEventListener("click",()=>{m.send({type:"claim_diary",diaryId:k.dataset.claimDiary})})}),v.querySelectorAll("[data-hs-cat]").forEach(k=>{k.addEventListener("click",()=>{const e=k.dataset.hsCat;e&&m.onSelectHiscoresCategory(e)})}),v.querySelector("#btn-hs-refresh")?.addEventListener("click",()=>{m.send({type:"hiscores_query",category:m.hiscoresCategory})})}function Gt(v,m){const{player:l}=m,f=l.skills.cooking,_=Math.min(100,Math.round(f.xp/Math.max(1,f.xpToNext)*100)),[w,L]=U(l),I=pt(l,"mirrorlake_fish_and_hearth"),k=l.zoneId==="starlight_cove",e=m.cookingStationTier??2,c=lt[e],i=K.map(n=>{const C=A[n.outputTemplateId],o=C?.defaultRarity??"common",s=G[o],T=f.level>=n.reqLevel,t=e>=n.reqStationTier,r=T&&t,d=lt[n.reqStationTier],h=ht(f.level,n.reqLevel,l.zoneId,I,e),S=Math.round(h*100);let g=999;const E=n.ingredients.map(D=>{const Z=P(l,D.templateId);g=Math.min(g,Math.floor(Z/D.quantity));const mt=Z>=D.quantity,vt=A[D.templateId]?.name??D.templateId;return`
+      `}if(et(v,"skills"),v.querySelectorAll("[data-open-skill-guide]").forEach(o=>{o.addEventListener("click",()=>{const s=o.dataset.openSkillGuide;s&&(b.activeEquipTooltipOwner==="skills"&&b.activeEquipTooltipKey===`skill:${s}`?H("skills"):(b.inspectedSkillGuideCategory="all",C(s,o)))})}),b.activeEquipTooltipOwner==="skills"&&b.inspectedSkillKey){const o=v.querySelector(`[data-open-skill-guide="${b.inspectedSkillKey}"]`);o?C(b.inspectedSkillKey,o):H("skills")}}v.querySelectorAll("[data-skills-tab]").forEach(k=>{k.addEventListener("click",()=>{H("skills");const e=k.dataset.skillsTab;m.onSetSkillsTab(e)})}),v.querySelectorAll("[data-claim-diary]").forEach(k=>{k.addEventListener("click",()=>{m.send({type:"claim_diary",diaryId:k.dataset.claimDiary})})}),v.querySelectorAll("[data-hs-cat]").forEach(k=>{k.addEventListener("click",()=>{const e=k.dataset.hsCat;e&&m.onSelectHiscoresCategory(e)})}),v.querySelector("#btn-hs-refresh")?.addEventListener("click",()=>{m.send({type:"hiscores_query",category:m.hiscoresCategory})})}function Gt(v,m){const{player:l}=m,f=l.skills.cooking,O=Math.min(100,Math.round(f.xp/Math.max(1,f.xpToNext)*100)),[w,L]=U(l),I=pt(l,"mirrorlake_fish_and_hearth"),k=l.zoneId==="starlight_cove",e=m.cookingStationTier??2,c=lt[e],i=K.map(n=>{const C=A[n.outputTemplateId],o=C?.defaultRarity??"common",s=G[o],T=f.level>=n.reqLevel,t=e>=n.reqStationTier,r=T&&t,d=lt[n.reqStationTier],h=ht(f.level,n.reqLevel,l.zoneId,I,e),S=Math.round(h*100);let g=999;const E=n.ingredients.map(D=>{const Z=P(l,D.templateId);g=Math.min(g,Math.floor(Z/D.quantity));const mt=Z>=D.quantity,vt=A[D.templateId]?.name??D.templateId;return`
           <span class="cook-ing-chip${mt?" ok":" missing"}">
             <img src="${R(D.templateId)}" alt="" class="cook-ing-icon" draggable="false" />
             ${a(vt)} (${Z}/${D.quantity})
-          </span>`}).join(""),M=P(l,n.outputTemplateId),p=r&&g>=1;if(b.craftingOnlyCraftable&&!p)return"";const y=w===n.outputTemplateId,u=L===n.outputTemplateId,q=(n.cookDurationMs/1e3).toFixed(1).replace(/\.0$/,""),N=`<span class="cook-burn-badge${t?" safe":" risk"}" style="${t?"":`border-color:${d.color}88; color:${d.color};`}">${t?`${d.shortName}+ ✓`:`Needs ${d.shortName}`}</span>`,F=T?S===0?'<span class="cook-burn-badge safe">0% Burn ✓</span>':`<span class="cook-burn-badge risk">${O("node_fire","px-icon-xs")} ${S}% Burn Risk</span>`:"",ut=t?"":`<div class="item-stats-line" style="color:${d.color}; margin-top:2px;">Requires ${a(d.locationHint)}</div>`;return`
+          </span>`}).join(""),M=P(l,n.outputTemplateId),p=r&&g>=1;if(b.craftingOnlyCraftable&&!p)return"";const y=w===n.outputTemplateId,u=L===n.outputTemplateId,q=(n.cookDurationMs/1e3).toFixed(1).replace(/\.0$/,""),N=`<span class="cook-burn-badge${t?" safe":" risk"}" style="${t?"":`border-color:${d.color}88; color:${d.color};`}">${t?`${d.shortName}+ ✓`:`Needs ${d.shortName}`}</span>`,F=T?S===0?'<span class="cook-burn-badge safe">0% Burn ✓</span>':`<span class="cook-burn-badge risk">${_("node_fire","px-icon-xs")} ${S}% Burn Risk</span>`:"",ut=t?"":`<div class="item-stats-line" style="color:${d.color}; margin-top:2px;">Requires ${a(d.locationHint)}</div>`;return`
       <div class="item-card item-card-with-sprite${r?"":" cook-locked"}" style="border-color:${s.color}55">
         ${X(n.outputTemplateId,o,{quantity:M>0?M:void 0})}
         <div class="item-card-content">
@@ -314,14 +314,14 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
       </div>`}).filter(Boolean),$=i.length>0?i.join(""):`<p style="color:var(--ink-muted); font-size:0.76rem; margin:6px 0;">No recipes are currently craftable at this ${a(c.shortName)}. Visit a higher-tier kitchen or toggle off "Craftable Only".</p>`,x=k?'<span class="cook-burn-badge safe">✦ Starlight Master Kitchen (Tier 4): All Dishes &amp; 0% Burn Active!</span>':I?`<span class="cook-burn-badge safe">✦ ${a(c.shortName)} (Cooks Tier 1–${e}) • -50% Burn</span>`:`<span class="cook-burn-badge safe" style="border-color:${c.color}88; color:${c.color};">✦ ${a(c.shortName)} • Cooks Tier 1${e>1?`–${e}`:""} dishes</span>`;v.innerHTML=`
     <div class="cook-header-card">
       <div>
-        <strong style="color:#ffbe6b;">${O("node_fire","px-icon-sm")} ${a(m.cookingCampfireName||c.name)}</strong>
+        <strong style="color:#ffbe6b;">${_("node_fire","px-icon-sm")} ${a(m.cookingCampfireName||c.name)}</strong>
         <div class="item-stats-line">${a(c.description)} Higher-tier kitchens cook all lower-tier recipes!</div>
         <div style="margin-top:4px;">${x}</div>
       </div>
       <div class="cook-lvl-box">
         <strong>Cooking Lv.${f.level}</strong>
         <div class="skill-xp-track" style="width:120px;">
-          <div class="skill-xp-fill" style="width:${_}%; background:#ffb84d;"></div>
+          <div class="skill-xp-fill" style="width:${O}%; background:#ffb84d;"></div>
         </div>
         <span>${f.xp}/${f.xpToNext} XP</span>
       </div>
@@ -330,7 +330,7 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
       <button type="button" class="hs-cat-pill${b.craftingOnlyCraftable?" active":""}" id="btn-craftable-only">Craftable Only</button>
     </div>
     <div style="display:flex; flex-direction:column; gap:8px;">${$}</div>
-  `,v.querySelector("#btn-craftable-only")?.addEventListener("click",()=>{b.craftingOnlyCraftable=!b.craftingOnlyCraftable,Gt(v,m)}),v.querySelectorAll("[data-cook]").forEach(n=>{n.addEventListener("click",()=>{const[C,o]=n.dataset.cook.split(":");m.send({type:"cook_recipe",recipeId:C,count:Number(o)||1}),m.onClose()})}),v.querySelectorAll("[data-cook-bind]").forEach(n=>{n.addEventListener("click",()=>{const[C,o]=n.dataset.cookBind.split(":"),s=Number(C),T=[...U(l)];(s===0||s===1)&&(T[s]=o,m.send({type:"set_quick_consumables",slots:T}))})})}function Ut(v,m){const{player:l}=m,f=l.skills.smithing,_=Math.min(100,Math.round(f.xp/Math.max(1,f.xpToNext)*100)),w=pt(l,"ironpeak_double_bars"),L=Mt(m.smithingStationNodeId||null,m.smithingStationRole==="smelter"?"smelter_t2":m.smithingStationTier===3?"foundry_t3":"anvil_t2"),I={smelt:"Smelter",blade:"Blade Forge",armor:"Armor Craft",bow_staff:"Craft Bench",utility:"Temper & Stamp"},k=i=>{const $=A[i.outputTemplateId],x=$?.defaultRarity??"common",n=G[x],C=f.level>=i.reqLevel,o=Ht(L,i),s=Pt(i),T=C&&o.ok,t=(Dt(i)/1e3).toFixed(1),r=jt(i.outputTemplateId,i.category),d=I[r]??"Forge";let h=999;const S=i.ingredients.map(u=>{const q=P(l,u.templateId);h=Math.min(h,Math.floor(q/u.quantity));const N=q>=u.quantity,F=A[u.templateId]?.name??u.templateId;return`
+  `,v.querySelector("#btn-craftable-only")?.addEventListener("click",()=>{b.craftingOnlyCraftable=!b.craftingOnlyCraftable,Gt(v,m)}),v.querySelectorAll("[data-cook]").forEach(n=>{n.addEventListener("click",()=>{const[C,o]=n.dataset.cook.split(":");m.send({type:"cook_recipe",recipeId:C,count:Number(o)||1}),m.onClose()})}),v.querySelectorAll("[data-cook-bind]").forEach(n=>{n.addEventListener("click",()=>{const[C,o]=n.dataset.cookBind.split(":"),s=Number(C),T=[...U(l)];(s===0||s===1)&&(T[s]=o,m.send({type:"set_quick_consumables",slots:T}))})})}function Ut(v,m){const{player:l}=m,f=l.skills.smithing,O=Math.min(100,Math.round(f.xp/Math.max(1,f.xpToNext)*100)),w=pt(l,"ironpeak_double_bars"),L=Mt(m.smithingStationNodeId||null,m.smithingStationRole==="smelter"?"smelter_t2":m.smithingStationTier===3?"foundry_t3":"anvil_t2"),I={smelt:"Smelter",blade:"Blade Forge",armor:"Armor Craft",bow_staff:"Craft Bench",utility:"Temper & Stamp"},k=i=>{const $=A[i.outputTemplateId],x=$?.defaultRarity??"common",n=G[x],C=f.level>=i.reqLevel,o=Ht(L,i),s=Pt(i),T=C&&o.ok,t=(Dt(i)/1e3).toFixed(1),r=jt(i.outputTemplateId,i.category),d=I[r]??"Forge";let h=999;const S=i.ingredients.map(u=>{const q=P(l,u.templateId);h=Math.min(h,Math.floor(q/u.quantity));const N=q>=u.quantity,F=A[u.templateId]?.name??u.templateId;return`
           <span class="cook-ing-chip${N?" ok":" missing"}">
             <img src="${R(u.templateId)}" alt="" class="cook-ing-icon" draggable="false" />
             ${a(F)} (${q}/${u.quantity})
@@ -362,7 +362,7 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
       </div>`},e=z.filter(i=>i.category==="smelt").map(k).filter(Boolean).join(""),c=z.filter(i=>i.category==="forge").map(k).filter(Boolean).join("");v.innerHTML=`
     <div class="cook-header-card" style="border-color:${L.color}66;">
       <div>
-        <strong style="color:${L.color};">${O("node_anvil","px-icon-sm")} ${a(m.smithingAnvilName||L.name)}</strong>
+        <strong style="color:${L.color};">${_("node_anvil","px-icon-sm")} ${a(m.smithingAnvilName||L.name)}</strong>
         <div class="item-stats-line">${a(L.description)}</div>
         <div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:6px;">
           <span class="cook-burn-badge safe" style="color:${L.color}; border-color:${L.color}66;">
@@ -374,7 +374,7 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
       <div class="cook-lvl-box">
         <strong>Smithing Lv.${f.level}</strong>
         <div class="skill-xp-track" style="width:120px;">
-          <div class="skill-xp-fill" style="width:${_}%; background:#f472b6;"></div>
+          <div class="skill-xp-fill" style="width:${O}%; background:#f472b6;"></div>
         </div>
         <span>${f.xp}/${f.xpToNext} XP</span>
       </div>
@@ -386,7 +386,7 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
           ${e?`<div><h3 class="section-heading">Blast Smelting Furnace (Ore → Bars)</h3><div style="display:flex; flex-direction:column; gap:8px;">${e}</div></div>`:""}
           ${c?`<div><h3 class="section-heading">Anvil &amp; Armor Bench Forging (Bars → Weapons, Armor &amp; Tools)</h3><div style="display:flex; flex-direction:column; gap:8px;">${c}</div></div>`:""}
         `}
-  `,v.querySelector("#btn-craftable-only")?.addEventListener("click",()=>{b.craftingOnlyCraftable=!b.craftingOnlyCraftable,Ut(v,m)}),v.querySelectorAll("[data-smith]").forEach(i=>{i.addEventListener("click",()=>{const[$,x]=i.dataset.smith.split(":");m.send({type:"smith_recipe",recipeId:$,count:Number(x)||1}),m.onClose()})})}function Ft(v,m){const{player:l}=m,f=l.skills.herblore??{level:1,xp:0,xpToNext:55},_=Math.min(100,Math.round(f.xp/Math.max(1,f.xpToNext)*100)),[w,L]=U(l),I=V.map(e=>{const c=A[e.outputTemplateId],i=c?.defaultRarity??"common",$=G[i],x=f.level>=e.reqLevel;let n=999;const C=e.ingredients.map(r=>{const d=P(l,r.templateId);n=Math.min(n,Math.floor(d/r.quantity));const h=d>=r.quantity,S=A[r.templateId]?.name??r.templateId;return`
+  `,v.querySelector("#btn-craftable-only")?.addEventListener("click",()=>{b.craftingOnlyCraftable=!b.craftingOnlyCraftable,Ut(v,m)}),v.querySelectorAll("[data-smith]").forEach(i=>{i.addEventListener("click",()=>{const[$,x]=i.dataset.smith.split(":");m.send({type:"smith_recipe",recipeId:$,count:Number(x)||1}),m.onClose()})})}function Ft(v,m){const{player:l}=m,f=l.skills.herblore??{level:1,xp:0,xpToNext:55},O=Math.min(100,Math.round(f.xp/Math.max(1,f.xpToNext)*100)),[w,L]=U(l),I=V.map(e=>{const c=A[e.outputTemplateId],i=c?.defaultRarity??"common",$=G[i],x=f.level>=e.reqLevel;let n=999;const C=e.ingredients.map(r=>{const d=P(l,r.templateId);n=Math.min(n,Math.floor(d/r.quantity));const h=d>=r.quantity,S=A[r.templateId]?.name??r.templateId;return`
           <span class="cook-ing-chip${h?" ok":" missing"}">
             <img src="${R(r.templateId)}" alt="" class="cook-ing-icon" draggable="false" />
             ${a(S)} (${d}/${r.quantity})
@@ -413,13 +413,13 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
       </div>`}).filter(Boolean),k=I.length>0?I.join(""):'<p style="color:var(--ink-muted); font-size:0.76rem; margin:6px 0;">No elixirs are currently brewable. Toggle off "Craftable Only" to view all formulas.</p>';v.innerHTML=`
     <div class="cook-header-card" style="border-color:#4ade8066;">
       <div>
-        <strong style="color:#4ade80;">${O("node_cauldron","px-icon-sm")} ${a(m.herbloreCauldronName||"Alchemy Cauldron")}</strong>
+        <strong style="color:#4ade80;">${_("node_cauldron","px-icon-sm")} ${a(m.herbloreCauldronName||"Alchemy Cauldron")}</strong>
         <div class="item-stats-line">Forage wild herbs across Valenhold, Meadows, Mirrorlake, Dunes &amp; Frostpeak to brew timed Combat &amp; +25% XP Elixirs!</div>
       </div>
       <div class="cook-lvl-box">
         <strong>Herblore Lv.${f.level}</strong>
         <div class="skill-xp-track" style="width:120px;">
-          <div class="skill-xp-fill" style="width:${_}%; background:#4ade80;"></div>
+          <div class="skill-xp-fill" style="width:${O}%; background:#4ade80;"></div>
         </div>
         <span>${f.xp}/${f.xpToNext} XP</span>
       </div>
@@ -428,7 +428,7 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
       <button type="button" class="hs-cat-pill${b.craftingOnlyCraftable?" active":""}" id="btn-craftable-only">Craftable Only</button>
     </div>
     <div style="display:flex; flex-direction:column; gap:8px;">${k}</div>
-  `,v.querySelector("#btn-craftable-only")?.addEventListener("click",()=>{b.craftingOnlyCraftable=!b.craftingOnlyCraftable,Ft(v,m)}),v.querySelectorAll("[data-brew]").forEach(e=>{e.addEventListener("click",()=>{const[c,i]=e.dataset.brew.split(":");m.send({type:"brew_elixir",recipeId:c,count:Number(i)||1}),m.onClose()})}),v.querySelectorAll("[data-craft-bind]").forEach(e=>{e.addEventListener("click",()=>{const[c,i]=e.dataset.craftBind.split(":"),$=Number(c),x=[...U(l)];($===0||$===1)&&(x[$]=i,m.send({type:"set_quick_consumables",slots:x}))})})}function Qt(v,m){const{player:l}=m,f=l.skills.runecrafting??{level:1,xp:0,xpToNext:55},_=Math.min(100,Math.round(f.xp/Math.max(1,f.xpToNext)*100)),[w,L]=U(l),I=Y.map(e=>{const c=A[e.outputTemplateId],i=c?.defaultRarity??"common",$=G[i],x=f.level>=e.reqLevel;let n=999;const C=e.ingredients.map(d=>{const h=P(l,d.templateId);n=Math.min(n,Math.floor(h/d.quantity));const S=h>=d.quantity,g=A[d.templateId]?.name??d.templateId;return`
+  `,v.querySelector("#btn-craftable-only")?.addEventListener("click",()=>{b.craftingOnlyCraftable=!b.craftingOnlyCraftable,Ft(v,m)}),v.querySelectorAll("[data-brew]").forEach(e=>{e.addEventListener("click",()=>{const[c,i]=e.dataset.brew.split(":");m.send({type:"brew_elixir",recipeId:c,count:Number(i)||1}),m.onClose()})}),v.querySelectorAll("[data-craft-bind]").forEach(e=>{e.addEventListener("click",()=>{const[c,i]=e.dataset.craftBind.split(":"),$=Number(c),x=[...U(l)];($===0||$===1)&&(x[$]=i,m.send({type:"set_quick_consumables",slots:x}))})})}function Qt(v,m){const{player:l}=m,f=l.skills.runecrafting??{level:1,xp:0,xpToNext:55},O=Math.min(100,Math.round(f.xp/Math.max(1,f.xpToNext)*100)),[w,L]=U(l),I=Y.map(e=>{const c=A[e.outputTemplateId],i=c?.defaultRarity??"common",$=G[i],x=f.level>=e.reqLevel;let n=999;const C=e.ingredients.map(d=>{const h=P(l,d.templateId);n=Math.min(n,Math.floor(h/d.quantity));const S=h>=d.quantity,g=A[d.templateId]?.name??d.templateId;return`
           <span class="cook-ing-chip${S?" ok":" missing"}">
             <img src="${R(d.templateId)}" alt="" class="cook-ing-icon" draggable="false" />
             ${a(g)} (${h}/${d.quantity})
@@ -461,7 +461,7 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
       <div class="cook-lvl-box">
         <strong>Runecraft Lv.${f.level}</strong>
         <div class="skill-xp-track" style="width:120px;">
-          <div class="skill-xp-fill" style="width:${_}%; background:#a78bfa;"></div>
+          <div class="skill-xp-fill" style="width:${O}%; background:#a78bfa;"></div>
         </div>
         <span>${f.xp}/${f.xpToNext} XP</span>
       </div>
@@ -473,7 +473,7 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
   `,v.querySelector("#btn-craftable-only")?.addEventListener("click",()=>{b.craftingOnlyCraftable=!b.craftingOnlyCraftable,Qt(v,m)}),v.querySelectorAll("[data-craft-rune]").forEach(e=>{e.addEventListener("click",()=>{const[c,i]=e.dataset.craftRune.split(":");m.send({type:"craft_rune",recipeId:c,count:Number(i)||1}),m.onClose()})}),v.querySelectorAll("[data-craft-bind]").forEach(e=>{e.addEventListener("click",()=>{const[c,i]=e.dataset.craftBind.split(":"),$=Number(c),x=[...U(l)];($===0||$===1)&&(x[$]=i,m.send({type:"set_quick_consumables",slots:x}))})})}function zt(v,m){const{player:l,compactPhone:f}=m;if(f){gt(v,m,"skilling_vendor",ot,`<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; font-size:0.74rem; color:var(--ink-muted);">
         <span>Gold: <strong style="color:var(--gold-bright)">${l.gold}g</strong></span>
         <span>Fish ${l.skills.fishing.level} • WC ${l.skills.woodcutting.level} • Mine ${l.skills.mining.level}</span>
-      </div>`,()=>zt(v,m),!0);return}const _=ot.map(w=>{const L=A[w.templateId];if(!L)return"";const I=L.defaultRarity??"common",k=G[I],e=l.inventory.some(x=>x.templateId===w.templateId),c=yt(w.templateId),i=!!(c&&!St(l,c)),$=c?xt[c]:null;return`
+      </div>`,()=>zt(v,m),!0);return}const O=ot.map(w=>{const L=A[w.templateId];if(!L)return"";const I=L.defaultRarity??"common",k=G[I],e=l.inventory.some(x=>x.templateId===w.templateId),c=yt(w.templateId),i=!!(c&&!St(l,c)),$=c?xt[c]:null;return`
       <div class="item-card item-card-with-sprite${i?" shop-item-locked":""}" style="border-color:${k.color}44">
         ${X(w.templateId,I,{compact:!0,viewerClassId:l.classId})}
         <div class="item-card-content">
@@ -485,10 +485,10 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
             </span>
           </div>
           <div class="item-stats-line">${a(L.description)}</div>
-          ${i&&$?`<div class="quest-lock-note">${O("lock","px-icon-xs")} Complete <strong>${a($.questName)}</strong> to unlock</div>`:""}
+          ${i&&$?`<div class="quest-lock-note">${_("lock","px-icon-xs")} Complete <strong>${a($.questName)}</strong> to unlock</div>`:""}
           <div class="item-actions">
             <button type="button" class="btn-secondary" data-buy="${w.templateId}" ${i||l.gold<w.price?"disabled":""}>
-              ${i?`${O("lock","px-icon-xs")} Quest Locked`:e?`Owned • Buy Another (${w.price}g)`:`Buy (${w.price}g)`}
+              ${i?`${_("lock","px-icon-xs")} Quest Locked`:e?`Owned • Buy Another (${w.price}g)`:`Buy (${w.price}g)`}
             </button>
           </div>
         </div>
@@ -497,5 +497,5 @@ import{t as R,u as O,I as bt,H as $t}from"./sprites-D_olRZDv.js";import{o as a,v
       <span>Your Gold: <strong style="color:var(--gold-bright)">${l.gold}g</strong></span>
       <span>Fishing Lv.${l.skills.fishing.level} • Woodcutting Lv.${l.skills.woodcutting.level} • Mining Lv.${l.skills.mining.level}</span>
     </div>
-    <div class="shop-grid">${_}</div>
+    <div class="shop-grid">${O}</div>
   `,v.querySelectorAll("[data-buy]").forEach(w=>{w.addEventListener("click",()=>m.send({type:"buy_item",templateId:w.dataset.buy}))})}export{Gt as renderCooking,Ft as renderHerblore,Qt as renderRunecrafting,zt as renderSkillingVendor,dt as renderSkills,Ut as renderSmithing};
