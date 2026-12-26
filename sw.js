@@ -1,5 +1,14 @@
-const CACHE_NAME = 'lutik-shell-v1';
-const SHELL_ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'lutik-64px-sandbox-v2';
+const SHELL_ASSETS = [
+  './',
+  './index.html',
+  './styles.css',
+  './src/app.js',
+  './src/palettes.js',
+  './src/character64.js',
+  './src/world64.js',
+  './manifest.json'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -25,8 +34,6 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // Never cache live API, auth, health, or websocket endpoints
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws') || url.pathname === '/health') return;
 
   event.respondWith(
     fetch(req)
